@@ -52,6 +52,7 @@ jobs:
           directory: content
           config: website/quartz.config.yaml
           upload-pages-artifact: false
+          node-version: "22"
 
       - name: Add PDF to the site and upload
         run: |
