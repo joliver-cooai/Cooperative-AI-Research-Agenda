@@ -6,5 +6,5 @@ plugins:
   - source: "@quartz-community/citations"
     enabled: true
     options:
-      bibliographyFile: ../content/references.bib
+      bibliographyFile: content/references.bib
       linkCitations: true
