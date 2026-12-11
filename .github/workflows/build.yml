@@ -1,0 +1,93 @@
+name: Build PDF and site
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write      # for releases on tags
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0            # full history, for Quartz's created/modified dates
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+
+      - uses: pandoc/actions/setup@v1
+        with:
+          version: "3.6"            # pin to the version you use locally
+
+      - uses: wtfjoke/setup-tectonic@v3
+
+      - name: Assemble linear Markdown
+        run: python pdf/assemble.py pdf/manifest.yaml content/ -o pdf/out/agenda.md
+
+      - name: Build LaTeX and PDF
+        run: |
+          OPTS="-f markdown+wikilinks_title_after_pipe \
+                --lua-filter=pdf/pandoc/wikilinks.lua \
+                --include-in-header=pdf/pandoc/preamble.tex \
+                --citeproc --bibliography=content/references.bib \
+                --resource-path=content -N"
+          pandoc pdf/out/agenda.md $OPTS -s -o pdf/out/agenda.tex
+          pandoc pdf/out/agenda.md $OPTS --pdf-engine=tectonic -o pdf/out/agenda.pdf
+
+      - name: Build Quartz site
+        id: quartz
+        uses: quartz-community/action@v1
+        with:
+          directory: content
+          config: website/quartz.config.yaml
+          upload-pages-artifact: false
+
+      - name: Add PDF to the site and upload
+        run: |
+          mkdir -p "${{ steps.quartz.outputs.output }}/downloads"
+          cp pdf/out/agenda.pdf "${{ steps.quartz.outputs.output }}/downloads/cooperative_ai_research_agenda.pdf"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ steps.quartz.outputs.output }}
+
+      - name: Keep build outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: agenda
+          path: |
+            pdf/out/agenda.pdf
+            pdf/out/agenda.tex
+            content/references.bib
+
+      - name: Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            pdf/out/agenda.pdf
+            pdf/out/agenda.tex
+            content/references.bib
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
