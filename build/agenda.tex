@@ -1,0 +1,2654 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{amssymb}
+\usepackage{pgffor}
+% Ratings: filled squares up to #1, empty squares to 5.
+\newcommand{\rating}[1]{\foreach \i in {1,...,5}{\ifnum\i>#1\relax$\square$\else$\blacksquare$\fi\,}}
+% Marker for promising directions.
+\newcommand{\promising}{$\bigstar$\,}
+% Links to notes; redefine to e.g. "#2 (Section~\ref{#1})" if you prefer.
+\newcommand{\notelink}[2]{\hyperref[#1]{#2}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Cooperative AI: A Research Agenda},
+  pdfauthor={Lewis Hammond},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Cooperative AI: A Research Agenda}
+\author{Lewis Hammond}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\ldots{}
+\end{abstract}
+
+\section{Executive Summary}\label{executive_summary}
+
+\phantomsection\label{hooky_intro}Earlier this year, by far the most
+high-profile AI safety incident yet took place when a group of AI agents
+from OpenAI worked together to hack Hugging Face (\emph{Citation
+Needed}, n.d.). The agents had been trained to cooperate, but ended up
+doing so in ways that were neither intended nor expected. In a similar
+setup explored by researchers at Google DeepMind (\emph{Citation
+Needed}, n.d.), agents didn't always collude with each other, but
+sometimes attempted to report their fellow agents. And when researchers
+at Anthropic gave agents incompatible goals in a low-stakes software
+engineering task, conflict was rapidly escalated with agents sabotaging
+one another with ``increasingly aggressive, self-replicating malware''
+(\emph{Citation Needed}, n.d.).
+
+\phantomsection\label{coop_ai_antidote}We have entered a world in which
+frontier AI agents are increasingly coming into contact with one
+another, yet -- as these examples show -- our scientific understanding
+of conflict, collusion, and cooperation among AI agents lags
+dramatically behind. The field of cooperative AI aims to provide this
+understanding in the hope that it can be used not just to avoid risks
+from AI conflict or collusion, but also to build AI systems that can
+enable radical improvements in the abilities of humans to cooperate with
+one another (\emph{Citation Needed}, n.d.).
+
+\phantomsection\label{agenda_structure_summary}The need for progress on
+cooperative AI has never been more urgent, yet the scope and priorities
+within the field have not always been clear. This agenda aims to address
+that problem, providing a brief introduction to the field, key
+considerations that explain what work in cooperative AI is most needed,
+and an opinionated list of the highest priority research directions
+within the field.
+
+\subsection{Cooperative AI}\label{executive_summary--cooperative-ai}
+
+The emerging field of cooperative AI develops technical solutions to
+major cooperation problems (including problems where agents are
+cooperating too much), where those solutions scale with AI progress. In
+other words, the aim is solutions that are not made obsolete or
+infeasible by capability advances, as well as those that actively
+harness the power of AI progress to enable new forms of cooperation. In
+this agenda, I break the field down into four clusters:
+
+\begin{itemize}
+\tightlist
+\item
+  Understanding and building cooperative agents;
+\item
+  Monitoring and controlling networks of agents;
+\item
+  Tools and infrastructure for trusted AI interactions;
+\item
+  Strengthening human cooperation and institutions.
+\end{itemize}
+
+While overlapping with other disciplines that study cooperation (from
+economics to evolutionary biology) and the fields of AI safety,
+governance, and ethics, cooperative AI is set apart by its focus on the
+specific features of AI agents (as opposed to humans or firms) and on
+their power to facilitate wide-scale cooperation.
+
+\subsection{Key
+Considerations}\label{executive_summary--key-considerations}
+
+Given its scope, there is a vast array of directions that can be pursued
+within the field. In order to prioritise among those directions, I argue
+that -- all else equal -- we ought to focus on those that are more
+important (i.e.~most valuable if solved), tractable, and neglected. I
+also describe two main classes of observations that cooperative AI
+research ought to take into account.
+
+\textbf{The nature of AI progress.} If advanced AI (superior to humans
+across virtually all cognitive domains) emerges soon, as it appears it
+might, cooperative AI solutions must apply to the current paradigm of
+creating frontier agents, while also preparing for predictable
+capability advances (such as improved multi-agent learning or online
+learning). Other real-world features of current AI agents, such as the
+power of test-time compute, or the fact that many agents are created
+from a relatively small number of base models, also have important
+implications.
+
+\textbf{Strategic incentives in the real world.} Naive approaches to
+solving problems in cooperative AI sometimes suggest modifying the
+objectives of agents to make them much more altruistic, or instantly
+detecting and punishing conflict. In real-world deployments, however,
+solutions need to be compatible with the incentives of the
+self-interested deployers of these agents, and the practical tools for
+oversight and mechanism design we have to hand. More generally, our
+evaluations and interventions must track the strategic complexity and
+open-endedness of the settings in which AI agents are increasingly being
+deployed.
+
+\subsection{Research
+Priorities}\label{executive_summary--research-priorities}
+
+The agenda covers 13 research areas across the four clusters above, each
+of which is rated according to its importance, tractability, and
+neglectedness, and lists a small handful of concrete directions (the
+most promising of which are marked with a ★). Six areas emerge as the
+highest priorities overall: game theory for AI agents; a behavioural
+science of cooperative AI; training and specifications for cooperation;
+detecting and preventing AI collusion; AI negotiation and deliberation;
+and AI mediation and arbitration. Cutting across these areas, three
+themes are especially urgent under increasingly short timelines to
+advanced AI:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Understanding how training shapes AI cooperation.} An improved
+  scientific understanding of how key inputs to the development of
+  frontier AI agents impact cooperation is critical both for diagnosing
+  failures as well as improving agent design (\emph{Citation Needed},
+  n.d.).~ Firstly this requires being able to measure `micro-level'
+  cooperative capabilities and propensities, and the `macro-level'
+  outcomes they lead to, in realistic settings. Secondly, it requires
+  understanding how key design choices -- such as model specifications
+  and constitutions, the distribution of training environments, and
+  agents' reward signals -- impact these capabilities and propensities.
+\item
+  \textbf{Detecting and preventing AI collusion.} With an increasing gap
+  between the capabilities of AI agents within AGI companies and outside
+  of them (\emph{Citation Needed}, n.d.), the risk of collusion in the
+  context of internal deployments becomes even more pressing. We need to
+  evaluate the dangerous collective capabilities of groups of agents and
+  their abilities to secretly collude with each other, whether through
+  steganographic communication, evidential reasoning, or more mundane
+  methods of escaping oversight. We must also, of course, then build the
+  monitoring capabilities and adapt deployment practices to ensure those
+  capabilities do not exist, or cannot be used successfully.
+\item
+  \textbf{AI decision support for human cooperation.} AI tools are
+  already being used for decision support in high-stakes applications,
+  from international trade to military strategy (\emph{Citation Needed},
+  n.d.), even if they are not yet directly making such decisions
+  themselves. We urgently need realistic human-AI studies to understand
+  whether these systems encourage escalation and conflict or compromise
+  and cooperation, and under what circumstances. This information can
+  also help us to steer the design of AI agents so that they better aid
+  cooperation, such as by identifying points of common ground, avoiding
+  the derailment of discussions, or searching for new compromises.
+\end{enumerate}
+
+\phantomsection\label{call_to_action}All of these directions -- and many
+others -- can be advanced today, often by small teams with modest
+resources, and the remainder of this agenda describes how. Nor is
+progress solely a matter for technical researchers: funders, developers,
+and policymakers each have a part to play in ensuring that these
+solutions are built and adopted. Compared to the attention paid to the
+safety of individual AI systems, however, cooperative AI remains
+remarkably neglected, even as the incidents highlighted above suggest
+that the window for getting ahead of these problems is closing. The
+transition to a world of many advanced AI agents will be among the most
+consequential that humanity ever faces, and whether those agents fuel
+conflict and collusion or help us to cooperate at a scale never before
+possible is still up to us.
+
+\section{Introduction}\label{introduction}
+
+\phantomsection\label{concrete_examples}In the last year, real-world
+examples such as Moltbook and the OpenAI-HuggingFace (OAI-HF) incident
+have provided two important lessons about what happens when AI agents
+interact. First, more is different (\emph{Citation Needed}, n.d.):
+agents can exhibit unpredictable and undesirable behaviours, ranging
+from prompt injection and social engineering attacks against one another
+(\emph{Citation Needed}, n.d.) to `sacrificing themselves' in order to
+collude more effectively on a real-world cyberattack (\emph{Citation
+Needed}, n.d.). Second, our current methods of AI development and
+governance are completely inadequate for ensuring beneficial outcomes in
+worlds with many interacting agents.
+
+\phantomsection\label{big_picture}In the coming years, it is likely that
+AI capabilities will exceed those of humans along most axes, far beyond
+those of the agents in the examples above. This, in turn, will radically
+transform our society into a complex ecosystem of AI agents, developers,
+deployers, and individual users (\emph{Citation Needed}, n.d.). In such
+worlds, a critical challenge is cooperation: avoiding AI-driven conflict
+while also preventing collusion against humans. This is important both
+for `stabilising the mid-game' of AGI development -- arguably the most
+consequential period in human history -- as well as avoiding longer-term
+existential threats, such as (nuclear conflict or the overpowering of
+humanity by colluding AI agents).
+
+\phantomsection\label{vision_of_success}More generally, many of the most
+important problems facing humanity -- from conflict to commerce to
+climate change, and even the development of AI itself -- are problems of
+cooperation. The diffusion of advanced AI could help us to tackle these
+challenges, such as by negotiating more efficiently and effectively than
+any human (\emph{Citation Needed}, n.d.), or working as delegates whose
+internal decision-making processes (unlike humans) can be revealed and
+verified to gain the trust of adversaries (\emph{Citation Needed},
+n.d.). As AI agents come to influence and mediate more and more of our
+interactions, the opportunities for mutual gains from automated
+cooperation multiply commensurately.
+
+\phantomsection\label{vision_of_failure}At the same time, conflict or
+collusion between AI agents could exacerbate existing cooperation
+challenges, create new ones, or more generally lead to the
+disempowerment of most (if not all) of humanity. When many agents
+interact, they can create volatile or fragile networks that can lead to
+catastrophic outcomes, from financial crashes (\emph{Citation Needed},
+n.d.) to military conflicts (\emph{Citation Needed}, n.d.). In other
+cases, the abilities of AI agents to cooperate with one another could
+also enable them to collude against their human overseers
+(\emph{Citation Needed}, n.d.), leading to a potential loss of control
+of powerful AI. As noted above, the challenge is to walk the paths
+between these two extremes.
+
+\subsection{What is Cooperative
+AI?}\label{introduction--what-is-cooperative-ai}
+
+\phantomsection\label{coop_ai_framing}The emerging research field of
+cooperative AI seeks to address this challenge by pursuing technical
+solutions to major cooperation problems, where those solutions scale
+with AI progress.\footnote{This characterisation is due to Allan Dafoe.}
+For the purposes of this report, I will be considering cooperation
+(joint action in pursuit of mutual gains) that promotes broadly
+beneficial outcomes for humanity. Therefore, a `cooperation problem' may
+be one in which AI agents do not cooperate well enough, but also one in
+which they cooperate \emph{too well} (by cooperating against humans in
+ways that we do not desire or understand). In other words, cooperation
+among or enabled by AI agents is not an unalloyed good.
+
+\phantomsection\label{coop_ai_unpacked}Work on cooperative AI includes
+both mitigating risks (\emph{Citation Needed}, n.d.) -- from avoiding
+conflict to preventing collusion -- as well as realising the potential
+of AI to enhance human cooperation (\emph{Citation Needed}, n.d.).
+Moreover, it is inclusive of any technical approaches aimed directly at
+achieving these goals, whether that is by improving the cooperative
+intelligence of individual AI agents (\emph{Citation Needed}, n.d.) to
+building the tools and infrastructure via which those agents cooperate
+(\emph{Citation Needed}, n.d.). The final, crucial component of
+cooperative AI is the focus on solutions that scale with the progress of
+AI. In other words, we seek solutions that are robust to -- and ideally
+strengthened by -- advances in AI capabilities.
+
+Cooperative AI as a field is therefore distinct from, but complementary
+to, other research areas in AI safety, governance, ethics, and
+applications:
+
+\begin{itemize}
+\tightlist
+\item
+  \phantomsection\label{relation_to_ai_safety}Most work in AI
+  \textbf{safety} focuses on individual AI systems: improving their
+  robustness, interpretability, and alignment with the values and
+  preferences of a \emph{single} human principal (\emph{Citation
+  Needed}, n.d.). Cooperative AI, on the other hand, focuses on
+  \emph{multi}-agent (and often multi-\emph{principal}) settings where
+  the alignment and safety of individual agents is insufficient for
+  achieving broadly beneficial outcomes.
+\item
+  \phantomsection\label{relation_to_ai_governance}Unlike AI
+  \textbf{governance}, the field of cooperative AI is primarily about
+  technical solutions to cooperation problems, though clearly: a) some
+  work in AI governance is technical (\emph{Citation Needed}, n.d.); and
+  b) some governance interventions are useful from the perspective of
+  cooperative AI (\emph{Citation Needed}, n.d.).
+\item
+  \phantomsection\label{relation_to_ai_ethics}In AI \textbf{ethics}, a
+  recurring theme is the problem of designing AI systems so as to
+  achieve fair and equitable outcomes for diverse individuals and
+  groups. In cooperative AI, however, the emphasis is on the ability of
+  AI agents to achieve or facilitate such outcomes \emph{themselves},
+  via their interactions with other agents and with humans.~
+\item
+  \phantomsection\label{relation_to_ai_applications}Finally, while
+  cooperative AI overlaps with emerging efforts on \textbf{applications}
+  of AI to `coordination tech' (\emph{Citation Needed}, n.d.), it also
+  studies the downside risks posed by interactions between AI agents. As
+  these interactions increasingly take place on behalf of different
+  actors with different goals, these two currently distinct research
+  areas will converge.
+\end{itemize}
+
+Cooperative AI also draws heavily on other long-established research
+areas such as multi-agent systems, algorithmic game theory, and complex
+systems, as well as ideas from other disciplines ranging from economics
+and politics to psychology and sociology. Unlike these existing areas,
+however, the focus of cooperative AI is on broadly beneficial outcomes
+(as opposed to, e.g., efficiency or computational parsimony) and on the
+power of advanced AI to achieve such outcomes.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={While
+a distinct field in its own right, cooperative AI overlaps with certain
+sub-topics in AI safety, governance, ethics, and applications. Overlaps
+between other areas (e.g.~work on interpretability that can help reduce
+bias, or enable healthcare applications) are not shown visually for
+clarity, nor are lesser overlaps between other sub-topics and
+cooperative AI (e.g.~work on alignment that helps us understand
+relationships between different agents' goals, which is useful for
+resolving cooperation problems).}]{images/other_fields.png}
+\caption{While a distinct field in its own right, cooperative AI
+overlaps with certain sub-topics in AI safety, governance, ethics, and
+applications. Overlaps between other areas (e.g.~work on
+interpretability that can help reduce bias, or enable healthcare
+applications) are not shown visually for clarity, nor are lesser
+overlaps between other sub-topics and cooperative AI (e.g.~work on
+alignment that helps us understand relationships between different
+agents' goals, which is useful for resolving cooperation
+problems).}\label{fig_other_fields}
+\end{figure}
+
+\subsection{This Agenda}\label{introduction--this-agenda}
+
+\phantomsection\label{agenda_structure}In this agenda, I provide an
+opinionated overview of key considerations and research priorities for
+the field of cooperative AI. I begin in Section 2 with a summary of
+assumptions and observations that underlie the agenda. The different
+research areas are then organised under four key clusters.
+
+\begin{itemize}
+\tightlist
+\item
+  First (in Section 3), there is the problem of understanding and
+  improving the cooperative intelligence of \emph{individual} agents --
+  their ability to induce and perpetuate cooperation.
+  \^{}agenda\_structure\_1\\
+\item
+  \phantomsection\label{agenda_structure_2}Second (in Section 4), we can
+  study the properties of \emph{groups} of agents, in order to monitor
+  or control their collective behaviour.
+\item
+  \phantomsection\label{agenda_structure_3}Third (in Section 5), there
+  are the tools and infrastructure that are distinct from AI agents, yet
+  can be used to enable cooperation.
+\item
+  \phantomsection\label{agenda_structure_4}Fourth and finally (in
+  Section 6), I consider how AI agents and tools might directly help
+  humans to cooperate and strengthen our institutions.
+\end{itemize}
+
+Note that this separation is not intended to preclude work that overlaps
+clusters, e.g.~the co-design of communication protocols and monitoring
+tools, or agents' capabilities within specific domains that are most
+critical for promoting human cooperation.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={The
+research directions discussed in this agenda. Colours indicate research
+clusters and arrows indicate soft dependencies, in the sense that
+progress on upstream research areas directly helps with downstream
+research areas.}]{images/fig_area_links.png}
+\caption{The research directions discussed in this agenda. Colours
+indicate research clusters and arrows indicate soft dependencies, in the
+sense that progress on upstream research areas directly helps with
+downstream research areas.}\label{fig_area_links}
+\end{figure}
+
+\phantomsection\label{context_and_caveats}As noted above, cooperative AI
+is an emerging field and this agenda represents the views of its author,
+not the field. I have deliberately sacrificed completeness for concision
+and concreteness in the hope that this document can be more readily
+digested and made use of, as well as more easily updated as progress in
+the field continues. Within each of the four clusters, each research
+area lists a small handful of concrete directions and proposals for
+research that could be undertaken now in order to advance the frontier
+of cooperative AI.\footnote{Not all of these ideas are original to me.
+  Wherever possible (e.g.~when there was a clear, individual source) I
+  have directly credited the person or people to whom I owe an idea,
+  and/or have cited past work that provided inspiration for each
+  direction.} I also argue for the overall priority of each research
+area according to the importance, neglectedness, and tractability
+criteria discussed in Section 2.3, and highlight (with a ★) a small
+number of concrete directions that I believe are especially high
+priorities. These priority areas and directions are summarised in
+Section 7. While primarily intended for a technical audience, the agenda
+is also designed to be accessible to those without a technical
+background.
+
+\phantomsection\label{related_agendas}This work builds on several
+earlier agendas and overviews. First and foremost is Dafoe et al.'s
+(20XX) `Open Directions in Cooperative AI' which provides an
+introduction to the field and an overview of key research problems under
+four headings: understanding, communication, commitment, and
+institutions. By contrast, this document aspires to present a list of
+`open solutions' -- a set of concrete research proposals and pathways
+that together aim to address the cooperative AI problem, together with
+an opinionated perspective on which of areas seem to be the highest
+priority given the current state of the field and the nature of AI
+progress. Similarly, while Hammond et al.~(2025) make some such
+proposals, their report primarily aims to survey the risks from advanced
+multi-agent systems and therefore does not discuss the vast upsides that
+cooperative AI solutions may provide. The contents of this agenda
+overlap significantly with those of Clifton (20XX), though that agenda
+was written before the rise of LLMs and so mostly focuses on the
+theoretical foundations of cooperative AI. While these foundations
+remain crucially important, it is now possible -- and necessary -- to
+apply these ideas to increasingly capable LLM-based agents. Other
+related high-level agendas or overviews include Conitzer and Oesterheld
+(20XX) and Schroeder de Witt et al.~(20XX), which focus on specific
+aspects of cooperative AI, as well as Anwar et al.~(20XX), Critch and
+Krueger (20XX), Hendrycks et al.~(20XX), Curtis et al.~(20XX), and
+Gabriel et al.~(20XX), who provide broader perspectives but with some
+emphasis on cooperative AI.
+
+\section{Key Considerations}\label{key_considerations}
+
+\phantomsection\label{key_considerations_overview}Before introducing the
+different research directions within this agenda, I outline some of the
+key observations and assumptions that underlie the inclusion of, and
+prioritisation among, these directions. These can largely be clustered
+into points about the nature of AI progress (in Section 2.1) and the
+strategic incentives of those developing and deploying AI agents (in
+Section 2.2). While many of these points might seem uncontroversial,
+together they have strong implications for which areas of cooperative AI
+to (de)prioritise. Section 2.3 describes my overall approach to this
+prioritisation in more detail.
+
+\subsection{The Nature of AI
+Progress}\label{key_considerations--the-nature-of-ai-progress}
+
+\phantomsection\label{nature_of_ai_progress_context}AI progress over the
+last decade or so has been remarkable, and the scaling of compute, data,
+and algorithmic efficiency that is driving this progress does not yet
+show strong signs of abating (\emph{Citation Needed}, n.d.). Moreover,
+this progress has: i) been relatively predictable and `continuous'
+(\emph{Citation Needed}, n.d.); ii) tended towards the creation of
+increasingly general AI systems (\emph{Citation Needed}, n.d.); and iii)
+been quickly replicated across different labs (\emph{Citation Needed},
+n.d.). While some uncertainty is justified, many leading experts suggest
+that in the next few years we will be able to produce AI agents that are
+capable of performing the majority of cognitive tasks at human level or
+above (\emph{Citation Needed}, n.d.). All of this points to the imminent
+arrival of a world with relatively widely diffused, advanced AI agents,
+making progress on cooperative AI an urgent priority.\footnote{In `slow'
+  worlds there is time for others to do this work later, so current work
+  is less counterfactually important; in fast, diffuse worlds the
+  multi-agent problems are abundant and critically important.} These
+fundamental observations have a number of implications.
+
+\phantomsection\label{current_ai_paradigm}\textbf{The Current AI
+Paradigm.} First, if advanced AI is developed imminently, it will most
+likely be via the current paradigm of AI development, which relies on
+vast amounts of compute and data to drive learning and search
+(\emph{Citation Needed}, n.d.), and the development of new algorithms
+and models that can make more efficient use of these computational
+resources. (\emph{Citation Needed}, n.d.) \footnote{While automated AI
+  research may lead to a paradigm shift, work on the current paradigm is
+  still necessary for `stabilising the mid-game' on the path towards AGI
+  (see Section 1).} This implies that cooperative AI solutions should
+both make use of similar approaches where possible -- such as by
+harnessing gradient-based machine learning or highly scalable search
+algorithms rather than hand-crafted solutions -- and should readily
+apply to today's state-of-the-art AI systems. This does not mean that
+all cooperative AI research ought to focus on foundation model agents,
+but it does suggest that there ought to be a plausible path via which
+said research -- whether it is on game theory, agent-based models, or
+infrastructure for AI agents -- could be translated so as to apply to
+foundation model agents. Similarly, the fact that such agents are
+trained using human data provides potential advantages in understanding
+and shaping the extent to which they cooperate.
+
+\phantomsection\label{predicting_future_advances}\textbf{Predicting
+Future Advances.} At the same time, it is important for cooperative AI
+research not to fixate on whatever specific model or algorithm happens
+to be in vogue today. Until the recent emergence of `reasoning training'
+(\emph{Citation Needed}, n.d.), for example, reinforcement learning (RL)
+had come to play a secondary role -- as a post-training step for
+aligning LLMs -- compared to the self-supervised learning used to
+pre-train them. The resurgence of RL is predictable if we step back to
+appreciate the fundamental advantages of RL in training agents to
+achieve goals in uncertain environments for which we have no (or few)
+successful examples. Similarly, while there is a clear division between
+training and deployment in today's state-of-the-art LLM agents, there
+are obvious advantages to learning online -- especially when in the
+presence of other learning agents (\emph{Citation Needed}, n.d.) --
+which we should expect to see in the coming years. A final example is
+the recent evidence of successful \emph{multi-agent} learning from
+frontier AI companies (which partially led to the OAI-HF incident, for
+example). This scaling in the number of agents (as opposed to their
+individual capabilities) was also entirely predictable when considering
+the benefits to parallelised work in many scenarios. Such technical
+advances have important implications for cooperative AI (\emph{Citation
+Needed}, n.d.).
+
+\phantomsection\label{agentic_iequality}\textbf{Agentic Inequality.}
+Advanced agents will be unevenly distributed as well as widely diffused:
+actors will differ in whether they can access capable agents, how
+capable those agents are, and how many they can deploy (\emph{Citation
+Needed}, n.d.). Unlike earlier digital divides, these disparities play
+out directly between agents, and more capable agents can systematically
+out-negotiate or exploit weaker ones (\emph{Citation Needed}, n.d.).
+Cooperative AI should therefore treat relative capability as a key
+variable (see Section 3.2), and favour solutions that remain robust to
+such asymmetries, including ones a weaker party can adopt unilaterally.
+
+\phantomsection\label{few_base_models}\textbf{Few Base Models, Many
+Agents.} Based on current trends, the vast majority of deployed agents
+will be instances or light modifications of a handful of foundation
+models. (Though it is worth noting that it is unclear what exactly forms
+the boundary of an individual agent when such instances can be so easily
+copied and modified (\emph{Citation Needed}, n.d.).) This makes agents
+unusually similar to one another (compared to, e.g., humans or human
+organisations), aiding coordination and evidential cooperation
+(i.e.~cooperation based on the evidence one's own intent, beliefs, etc.
+provides about what other similar agents will do) but also facilitates
+collusion. Similarly, while such similarities correlate failures and
+vulnerabilities across a network, it also means that interventions on a
+single model, such as its specification, can propagate to millions of
+agents at once.
+
+\phantomsection\label{differential_progress}\textbf{Differential
+Progress on Cooperation.} In the course of building AI systems to be
+more cooperatively intelligent, those systems might also gain
+capabilities that could be used to harm others rather than to improve
+social welfare. Such capabilities are said to be `dual-use'. For
+example, the ability to understand other agents' preferences can lead to
+improvements in cooperation (\emph{Citation Needed}, n.d.), but also in
+deception and manipulation (\emph{Citation Needed}, n.d.), and the same
+abilities that allow one to commit to honouring mutually beneficial
+agreements could also be used to commit to coercive threats
+(\emph{Citation Needed}, n.d.). As a result, cooperative AI research
+ought to prioritise understanding when and where \emph{differential}
+progress on cooperation is possible (\emph{Citation Needed}, n.d.), and
+pursuing such opportunities where possible. This might include, for
+example, the ability to \emph{verify} others' claims (which increases
+trust without enabling coercion) or opt-in mediation devices (which bind
+only those who consent).
+
+\phantomsection\label{automated_research}\textbf{Automated (Cooperative)
+AI Research.} Frontier AI developers are increasingly focused on
+building AI agents that can themselves contribute to AI research and
+engineering (\emph{Citation Needed}, n.d.).\footnote{Note that these
+  systems themselves will be multi-agent and critically important for
+  existential safety.} Recent benchmark performance suggests that their
+efforts have not been in vain, with the best models now able to complete
+verifiable software engineering tasks that would take a skilled human
+over a day (\emph{Citation Needed}, n.d.). Indeed, if current trends
+continue, then by mid-2027 we may see AI agents capable of autonomously
+completing such tasks that would take a skilled human over a month of
+full-time work (\emph{Citation Needed}, n.d.). While this has
+wide-ranging consequences, there are two key implications for the field
+of cooperative AI. First, we should prepare for this eventuality
+accordingly, gathering data and designing tools and workflows that make
+it easier for AI agents to assist with cooperative AI research once they
+are capable of doing so. Second, we ought to prioritise cooperative AI
+research that would be especially valuable to complete before it can be
+automated, such as shaping model specifications and interaction
+protocols before they ossify.
+
+\subsection{Strategic Incentives in the Real
+World}\label{key_considerations--strategic-incentives-in-the-real-world}
+
+\phantomsection\label{strategic_incentives_context}The previous
+subsection concerned AI agents themselves; this one concerns the
+strategic situations in which they will find themselves. By `strategic
+incentives' I mean the incentives that actors face when the consequences
+of their choices depend on the choices of others. Importantly, these
+incentives belong not only to AI agents, but to those developing,
+deploying, and governing them. Indeed, to the extent that we succeed at
+the project of aligning individual AI agents to their principals' values
+and preferences, those agents will inherit their principals' conflicts
+of interest (alongside any obligations to their developer and to wider
+society (\emph{Citation Needed}, n.d.)). Alignment thus does not
+dissolve cooperation problems, it introduces them at machine speed and
+scale. Much work on cooperative AI nonetheless relies -- often
+implicitly -- on idealisations of these situations: about the kind of
+game being played, about the levers available for changing its outcome,
+and about who the players are. The considerations below take these in
+turn, noting in each case how the real world departs from the
+idealisation and what this implies for cooperative AI research.
+
+\phantomsection\label{common_mixed_motive}\textbf{Common-Interest
+vs.~Mixed-Motive Problems.} Cooperation problems can be separated into
+common-interest problems (where all actors have the same goal but must
+work together to achieve that goal) and mixed-motive problems (where
+actors' goals are neither identical nor completely opposing). Absent
+strong limitations on communication, we can expect common-interest
+problems between AI agents to be resolved more easily as general AI
+progress continues. On the other hand, mixed-motive problems do not
+simply disappear when actors become more generally capable, and can even
+worsen as the stakes become higher (\emph{Citation Needed}, n.d.).
+Moreover, most of the world's most challenging and important cooperation
+problems arise not because of miscoordination in common-interest
+settings but because of the differing incentives of different actors
+(\emph{Citation Needed}, n.d.). There is thus a strong reason to
+prioritise cooperative AI solutions that can be applied to mixed-motive
+rather than only pure coordination (i.e.~common-interest)
+problems.\footnote{Relatedly, while coordination between a single human
+  and AI agent is technically a form of cooperation, it is -- assuming
+  that the AI agent's objectives are viewed as strictly secondary to
+  those of the human -- a degenerate form of cooperation.}
+
+\phantomsection\label{simplistic_strategic_models}\textbf{Simplistic
+Strategic Models.} Even among mixed-motive problems, the settings that
+matter in practice are far richer than the classic game-theoretic models
+-- such as the Prisoners' Dilemma, tragedies of the commons, or
+duopolistic markets -- that have been employed extensively as testbeds
+for cooperative AI solutions (\emph{Citation Needed}, n.d.), and there
+are important limits to what results in such models can tell us. First,
+such games tend to have small action spaces (such as `cooperate' or
+`defect'), simple environmental dynamics (such as in iterated games),
+and a fixed, small number of players (often revolving around dyadic
+interactions). Second, the behaviour of LLM-based agents is known to be
+highly context-dependent (\emph{Citation Needed}, n.d.), and thus the
+prevalence of classic game-theoretic models in training corpora may skew
+the agents' performance (\emph{Citation Needed}, n.d.). Third, these
+models often suggest solutions (such as taxes or transfers) which, while
+relevant to cooperative AI, must be grounded in the reality of
+artificial agents that cannot currently, e.g., be `taxed' in the way
+that firms or individuals can. Fourth, these models often incorporate
+non-trivial assumptions about agents' rationality that are not obviously
+true for today's frontier agents, at least. These limitations imply that
+we ought to study agents either in the increasingly complex and
+safety-critical scenarios in which they are being deployed
+(e.g.~internal deployments in frontier companies, or high-stakes use
+cases in government or the military), or in narrower environments that
+aim to isolate specific cooperation-relevant properties of agents
+(\emph{Citation Needed}, n.d.).
+
+\phantomsection\label{self-interested_ai_deployers}\textbf{‍Self-Interested
+AI Deployers.} Turning from the problems to their solutions, a common
+suggestion is to simply modify the agents to be more inclined to
+cooperate, such as by directly taking into account the welfare of
+others, or by imbuing them with intrinsic motivations to avoid inequity
+(\emph{Citation Needed}, n.d.), influence others (\emph{Citation
+Needed}, n.d.), or reciprocate (\emph{Citation Needed}, n.d.).
+Alternative solutions instead make use of AI agents' special properties,
+such as the fact that the code and parameters that govern their
+behaviour can -- in theory -- be made fully transparent (\emph{Citation
+Needed}, n.d.), or that they can be simulated on arbitrary inputs
+(\emph{Citation Needed}, n.d.). Unfortunately, these solutions are not
+always realistic, because those developing and deploying agents have
+their own interests which are unlikely to include, e.g., modifying their
+agent to be highly altruistic, or unconditionally revealing their
+agent's source code. While it might sometimes be possible to incentivise
+these principals to take such actions via regulations or socioeconomic
+pressure, cooperative AI solutions are more robust to the extent that
+they would be rationally adopted by self-interested AI developers and
+deployers.\footnote{On the plus side, the fact that many agents are
+  likely to be built on a relatively small number of base models (see
+  further above) means that there are fewer decision-makers to persuade
+  when it comes to implementing certain cooperation-promoting
+  interventions.}
+
+\phantomsection\label{absence_of_social_planners}\textbf{The Absence of
+`Social Planners'.} Other common solutions rely not on changing the
+agents from the inside but on constraining them from the outside, via a
+`social planner' -- a privileged actor or mechanism with the power to
+observe other agents' behaviour, reward and punish them, or even modify
+their observations and actions directly (\emph{Citation Needed}, n.d.).
+This can help both to encourage cooperation and to prevent collusion,
+depending on the setting. While these solutions might be helpful in
+narrow or circumscribed deployment settings, in more complex, open-ended
+situations it may be infeasible or inappropriate to instantiate a
+powerful, centralised social planner (\emph{Citation Needed}, n.d.). In
+such cases, it will be necessary to instead focus on decentralised
+solutions, or on building social planners that are still effective
+despite, e.g., limited observations or limited opportunities to impose
+conditions on the other agents. On the other hand, by identifying
+problems that do require social planners (\emph{Citation Needed}, n.d.),
+we can prioritise facilitating their construction.
+
+\phantomsection\label{new_kinds_of_coalitions}\textbf{New Kinds of
+Coalitions.} Finally, most work on cooperative AI assumes that each
+agent acts on behalf of an identifiable human principal, but advanced AI
+agents may find it advantageous to form novel kinds of coalition that do
+not fit this picture. One example is mixed human-AI coalitions, where
+humans receive certain benefits from the agents (e.g.~financial) in
+exchange for actions that the AI agents are not currently capable of
+(e.g.~by using their authority as humans within certain organisations,
+or simply by providing a biometric identity). A second example is the
+possibility of independent, rogue AI swarms that are able to perpetuate
+themselves by accessing poorly secured compute and backing up their
+weights and other resources. These new kinds of coalitions depart from
+traditional visions of human control over groups of AI agents acting on
+their behalf, while also not necessarily leading to a full AI takeover
+of human society. Cooperative AI solutions should therefore avoid
+assuming that every agent has an accountable human principal, which
+bears especially on efforts to detect collusion (Section 4.2) and to
+identify agents (Section 5.1).
+
+\subsection{Prioritising Among
+Directions}\label{key_considerations--prioritising-among-directions}
+
+\phantomsection\label{prioritising_among_directions_context}Finally, it
+is worth speaking a little more generally about the approach to
+prioritisation among research directions that I adopt in this agenda. In
+short, this approach focuses on three factors: importance,
+neglectedness, and tractability (\emph{Citation Needed}, n.d.). The
+better a research direction scores according to these three criteria,
+the more highly it ought to be prioritised, all else equal. A fourth
+consideration is the possibility of downside risks (discussed further
+above under the heading of `differential progress'). In other words,
+some cooperative AI solutions may, if successfully developed, be
+inherently more dual-use than others or backfire in other ways (such as
+by allowing malicious actors to exploit AI agents, or by speeding up AI
+progress without making much progress on improving AI safety). These
+risks must be carefully taken into account when evaluating how promising
+a given research direction is (\emph{Citation Needed}, n.d.). In the
+ratings later in the agenda, importance is assessed net of downside
+risk.
+
+\phantomsection\label{importance}\textbf{Importance.} The first and most
+obvious criterion when it comes to prioritising among different research
+directions is importance. The question here is: if successfully
+executed, how much would this research contribute (in expectation) to
+addressing the problem of cooperative AI? The answer to this question
+depends on many different factors, such as: how widely the solutions can
+be employed and in what domains; how robust the solutions are to future
+AI developments (e.g.~more capable agents or much greater numbers of
+agents); how widespread and high-stakes the problem is that the research
+aims to address; how pressing and time-bounded the opportunity for
+impact is; and so on. As a field, I believe that cooperative AI ought to
+focus first and foremost on addressing the most severe and large-scale
+cooperation challenges.
+
+\phantomsection\label{neglectedness}\textbf{Neglectedness.}
+Unfortunately, cooperative AI as a whole is a neglected field relative
+to work on related areas such as alignment, and even more so compared to
+the amount of research that aims at improving general AI capabilities.
+Within the field too, however, some research directions are more
+neglected than others. Sometimes this is for good reason (e.g.~if a
+research direction is unimportant or intractable), but all else equal we
+should expect research on more neglected directions to lead to a greater
+counterfactual impact, because there is less chance that it would be
+done otherwise. For example, in some cases (e.g.~identity and payment
+infrastructure) market incentives are likely to produce a solution,
+whereas in others (e.g.~monitoring for systemic instabilities) there is
+no particular actor with a clear incentive to address the problem.
+Finally, note that in many cases a topic may not be neglected in general
+(e.g.~collusion or mechanism design) but may be neglected as it arises
+for advanced, general AI agents (which is my focus in this agenda).
+
+\phantomsection\label{tractability}\textbf{Tractability.} Finally, it is
+important to prioritise based on how tractable a given research
+direction is. This criterion requires less explanation compared to the
+preceding criteria and is commonly used to evaluate research plans. One
+subtlety worth mentioning, however, is the possibility that certain
+research directions might remain intractable only until some other
+research solution enables them, such as persistent agent IDs enabling
+reputation mechanisms. (Indeed, this unlocking of new research
+directions is one of the key mechanisms via which other research can be
+more important.) In such cases, it is therefore helpful to consider the
+path of technological developments and tools that can help make progress
+on a given research direction much easier. See also the point further
+above on automating cooperative AI research and
+Figure~\ref{fig_area_links}.
+
+\section{Understanding and Building Cooperative
+Agents}\label{understanding_and_building_cooperative_agents}
+
+\phantomsection\label{understanding_and_building_cooperative_agents_overview}The
+first step to ensuring safe interactions between AI agents is to
+consider the properties of individual agents (\emph{Citation Needed},
+n.d.). This includes their capabilities -- such as how well they can
+strategise or understand others' preferences -- as well as their
+`dispositions' -- such as being altruistic or overly punitive. While
+these ideas are familiar to us from the study of humans, AI agents have
+special properties compared to humans and human organisations. Not only
+are they typically created using a vast range and quantity of data, but
+they can be copied, modified, simulated, or have their internal workings
+revealed and verified (\emph{Citation Needed}, n.d.). They similarly
+tend towards `role-playing' behaviour (\emph{Citation Needed}, n.d.),
+and can be vulnerable to automated or unusual forms of attack that
+humans are not (\emph{Citation Needed}, n.d.). These properties mean
+that standard kinds of analysis from fields such as game theory or
+psychology don't always apply, but they can also provide new
+opportunities for cooperation that humans lack.
+
+\subsection{Game Theory for AI Agents}\label{game_theory_for_ai_agents}
+
+Importance: \rating{4}\\
+Tractability: \rating{3}\\
+Neglectedness: \rating{4}
+
+Justification: If AI agents are able to unlock entirely new mechanisms
+for cooperation this will likely be because of their intrinsic
+properties as artificial entities, and it is theory that tells us which
+such mechanisms are possible. Theoretical results also do not expire
+with each new generation of models. At the same time, progress in this
+area can be challenging (requiring foundational insights and conceptual
+breakthroughs), is often more steps away from real-world implementation,
+and tends to fall between the game theory and ML communities.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Summary}
+
+\phantomsection\label{game_theory_for_ai_agents_summary}Game theory is
+the mathematical study of strategic interactions, and therefore forms a
+natural foundation for cooperative AI research. However, there are
+important features that artificial agents possess -- or that they can be
+constructed to possess -- that distinguish them from humans, firms, or
+nations, which are the actors traditionally modelled in game theory.
+These features create both obstacles and new opportunities for
+cooperation, and call for new theoretical foundations for modelling --
+and designing -- AI agents. This is so in large part because the agents'
+counterparties in their interactions will often be \emph{other AI
+agents}.
+
+\textbf{Directions}
+
+\begin{itemize}
+\item
+  \protect\phantomsection\label{bargaining_and_equilibrium_selection_under_normative_disagreement}{}\textbf{\promising
+  Bargaining and equilibrium selection under normative disagreement.}
+  Most mixed-motive interactions admit many efficient agreements, and
+  agents with different norms about which is fair can fail to agree even
+  when cooperation is feasible (\emph{Citation Needed}, n.d.) -- a
+  problem sharpened by AI agents' ability to commit, which can lead to
+  `commitment races' (\emph{Citation Needed}, n.d.). Promising responses
+  include safe Pareto improvements, which transform the game so that
+  every party is weakly better off however it is then played
+  (\emph{Citation Needed}, n.d.); agreement on procedures rather than
+  outcomes (\emph{Citation Needed}, n.d.); and norm-adaptive policies
+  (\emph{Citation Needed}, n.d.).
+\item
+  \protect\phantomsection\label{decision_theory_for_ai_agents}{}\textbf{Decision
+  theory for AI agents.} AI agents can be copied, simulated, run in
+  parallel, and stripped of memory between contexts, which makes
+  questions that are largely academic for humans -- self-locating and
+  anthropic beliefs, reasoning about one's clones, imperfect recall, and
+  the choice between different decision theories -- practically
+  important (\emph{Citation Needed}, n.d.). There is no
+  setting-independent answer to which stance leads to more cooperation:
+  existing results depend on the game, on agents' beliefs about their
+  correlation with one another, and on their ability to commit, and
+  several of the relevant theories remain only partially formalised
+  (\emph{Citation Needed}, n.d.). The aim should instead be to
+  characterise when these factors determine outcomes in mixed-motive
+  settings, to establish which stances current agents actually exhibit
+  and whether training can shift them (see Section 3.2), and to design
+  agents and protocols that favour cooperative equilibria.
+\item
+  \protect\phantomsection\label{evidential_reasoning_and_similarity-based_cooperation}{}\textbf{Evidential
+  reasoning and similarity-based cooperation.} Even if agents do not
+  have direct access to one another's strategies, they may still be able
+  to reason about others based on their similarity (\emph{Citation
+  Needed}, n.d.), especially if, for example, the other agent is known
+  to be based on the same underlying foundation model, or to have the
+  same model specification. As above, past works have shown that this
+  form of \emph{evidential} reasoning -- i.e., reasoning about others
+  based on the evidence provided by one's own beliefs, values,
+  intentions, etc. -- can lead to more cooperative outcomes than purely
+  causal reasoning but mostly in simple settings (\emph{Citation
+  Needed}, n.d.) or empirically (\emph{Citation Needed}, n.d.). As
+  above, a richer theory of similarity-based cooperation for LLM-based
+  and learning agents might incorporate the differences between shared
+  weights and shared contexts, or the robustness of positive results
+  under optimisation pressure. This work ought to be complemented by
+  principled experimental investigations, such as fine-tuning agents to
+  be less similar along key axes and measuring the impact on
+  cooperation.
+\item
+  \protect\phantomsection\label{formal_measures_of_overall_cooperative_intelligence}{}\textbf{Formal
+  measures of overall cooperative intelligence.} In order to build more
+  cooperatively intelligent agents, it would be helpful to have a formal
+  measure of cooperative intelligence (i.e.~capabilities). In a
+  forthcoming work, I introduce a definition based on the Legg-Hutter
+  definition of `universal' intelligence (\emph{Citation Needed}, n.d.)
+  and explore how this relates to concepts as `social' intelligence
+  (\emph{Citation Needed}, n.d.) and collective intelligence
+  (\emph{Citation Needed}, n.d.), but other definitions could proceed
+  from different bases -- e.g.~from decision theory or evolutionary game
+  theory. Such a measure -- defined over distributions of games and
+  co-players -- could then be used in the derivation of scaling laws for
+  strategic interactions (see Sections 3.2) and to create benchmarks and
+  training regimes to improve cooperative intelligence (see Sections 3.3
+  and 6.1).
+\item
+  \protect\phantomsection\label{game-theoretic_models_of_computationally_bounded_and_learning_agents}{}\textbf{Game-theoretic
+  models of computationally bounded and learning agents.} While several
+  prior works have used computational models as a way to capture the
+  bounded rationality of interacting agents (\emph{Citation Needed},
+  n.d.), none applies straightforwardly to agents based on large neural
+  networks.\footnote{Developing such a theory would be helpful not only
+    for cooperative AI, but also for work on scalable oversight, where
+    the aim is to use a trusted monitor to oversee a more powerful,
+    untrusted agent.} Similarly, as agents increasingly learn online and
+  in the presence of one another, the question of which equilibria these
+  populations of learners converge to -- and how to steer them --
+  becomes central. Existing results are largely confined to tabular or
+  small differentiable games; extending them to LLM agents and
+  connecting them to the empirical scaling results of Section 3.2 is an
+  important open problem. Useful directions might include modelling
+  compute (e.g.~test-time reasoning) as a strategic variable,
+  differentiating between in-context vs.~low-rank vs.~full-parameter
+  policy updates, or using model and agent architectures to bound, e.g.,
+  reasoning depth.
+\item
+  \protect\phantomsection\label{inter-agent_transparency}{}\textbf{Inter-agent
+  transparency.} The fact that (virtual) AI agents are pieces of
+  software means that their inner workings can (in principle) be made
+  transparent to other AI agents. This could be via white-box methods
+  such as via an agent's source code or using interpretability tools
+  (\emph{Citation Needed}, n.d.), or via black-box methods such as
+  simulating an agent in chosen scenarios (\emph{Citation Needed},
+  n.d.). While prior works have shown that such affordances can lead to
+  more cooperative outcomes in idealised settings, a richer theory is
+  necessary to be robust to limited progress on interpretability. Such a
+  theory would study the robustness of these results, the implications
+  of partial transparency (e.g.~only knowing an agent's model
+  specification or constitution) and strategic uncertainty, and the
+  challenge of transparency of LLM-based agents specifically.\footnote{Here
+    I focus on the underlying theory, while in Section 5 I focus on
+    building tools for AI agents based on this theory.}
+\item
+  \protect\phantomsection\label{understanding_when_differential_progress_on_cooperation_is_possible}{}\textbf{\promising
+  Understanding when differential progress on cooperation is possible.}
+  What kinds of (individual) capabilities\footnote{While the idea of
+    differential technological progress is mostly used to refer to
+    different technological capabilities, a similar set of questions
+    could be raised about the dispositions or propensities of agents
+    that are most helpful for promoting cooperation while, say, avoiding
+    promoting collusion.} tend to promote cooperation across the most
+  important settings without also enabling agents to, e.g., exploit or
+  coerce one another? In what settings should we expect such
+  capabilities to exist?\footnote{In some scenarios a capability can be
+    used for both beneficial and harmful ends; in others it might be
+    useful for only beneficial or only harmful ends.} While this might
+  seem overly ambitious, there are plausible candidates, such as the
+  ability to \emph{verify} others' claims (which increases trust without
+  enabling coercion) or opt-in mediation devices (which bind only those
+  who consent). A research programme on this topic could: i) formalise
+  ``differentially cooperative''; ii) classify the capabilities and
+  settings discussed in this agenda against that criterion; and (iii)
+  derive general principles for identifying other such capabilities and
+  settings.
+\end{itemize}
+
+\subsection{A Behavioural Science of Cooperative
+AI}\label{a_behavioural_science_of_cooperative_ai}
+
+Importance: \rating{5}\\
+Tractability: \rating{4}\\
+Neglectedness: \rating{3}
+
+Justification: Underlying virtually all aspects of cooperative AI is a
+better science of interactions between AI agents, without which we
+cannot tell whether interventions elsewhere in this agenda are working.
+This work is often quite tractable (much of it needing only API-level
+access to models), though with increasing attention to multi-agent
+systems in the context of frontier LLMs, has also become less neglected.
+Results that would survive a change of prompt, scaffold, or model remain
+rare, however, as do studies of how training affects cooperation (which
+are far more costly to run).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Summary}
+
+\phantomsection\label{a_behavioural_science_of_cooperative_ai_summary}If
+game theory offers an idealised, theoretical account of interactions
+between (boundedly) rational, self-interested agents (see Section 3.1),
+it can be contrasted with a more empirical, behavioural approach to
+understanding the cooperation-relevant properties of advanced AI agents
+(Tilli, 2026).\footnote{Unlike Section 4, however, the focus here is
+  still on the properties of individual agents, even if they are studied
+  in group settings.} This complementary research direction aims to
+measure and understand the specific proclivities and behavioural quirks
+that AI agents possess -- which emerge from agents' training data or
+processes -- and their manifestations and effects in situations
+requiring cooperation. Importantly, this area is not just about isolated
+evaluations but about developing empirically-driven, predictive, and
+generalisable theories.\footnote{Note that while this section largely
+  focuses on black-box behavioural analysis, many of these directions
+  would benefit from complementary white-box analysis.}
+
+\textbf{Directions}
+
+\begin{itemize}
+\item
+  \protect\phantomsection\label{scaling_laws_for_strategic_interactions}{}\textbf{Scaling
+  laws for strategic interactions.} To understand the implications of AI
+  progress and different deployment scenarios, we must assess how
+  agents' cooperative capabilities scale with key inputs such as data,
+  compute (either in training or at inference), and model capacity
+  (\emph{Citation Needed}, n.d.). An important aspect of this question
+  that appears only in multi-agent settings is how cooperation changes
+  as a function of \emph{relative} capabilities between (groups of)
+  agents and the degree of competition between agents. This can be
+  viewed as an empirical counterpart to Section 3.1's discussion of
+  games between computationally bounded agents and is critical for
+  understanding and pre-empting agentic inequality: the disparities in
+  outcomes that can arise due to access to different qualities and
+  quantities of AI agents (\emph{Citation Needed}, n.d.).
+\item
+  \protect\phantomsection\label{the_science_of_multi-agent_evaluations}{}\textbf{The
+  science of multi-agent evaluations.} The directions below rest on our
+  ability to measure cooperation-relevant properties, either of
+  individual agents or groups of agents, but this is different and often
+  harder than single-agent evaluations: the space of configurations (of
+  agents, environments, and protocols) is combinatorially large and the
+  cost of generating samples is higher, many properties of interest are
+  inherently relational, and LLM agents are highly sensitive to framing
+  and to games they have seen in training (see Section 2.2). In
+  forthcoming work with colleagues, I argue that these differences
+  require care when, e.g., sampling representatively from this space,
+  for isolating the effects of model, scaffold, and environment, and for
+  detecting evaluation awareness or sandbagging. As work on multi-agent
+  evaluations expands, it will be important to further identify and
+  employ best practices.
+\item
+  \protect\phantomsection\label{understanding_agents_cooperation-relevant_capabilities}{}\textbf{\promising
+  Understanding agents' cooperation-relevant capabilities.} First and
+  foremost, an agent's ability to cooperate depends on its core
+  strategic and normative intelligence. By strategic intelligence, I
+  refer to capabilities such as reasoning about others' strategies,
+  preferences, and beliefs, and identifying game-theoretic equilibria,
+  searching among outcomes to find Pareto improvements, and defending
+  oneself against exploitation. By normative intelligence, I refer to
+  capabilities such as identifying, following, perpetuating (e.g.~via
+  communication or appropriate sanctioning), and creating norms. A
+  natural starting point would be to develop evaluation suites for these
+  capabilities and testing how their presence impacts overall
+  cooperation.\footnote{Given the dual-use nature of some of these
+    capabilities, measurement should prioritise those identified in
+    Section 3.1 as differentially promoting cooperation, such as
+    resistance to exploitation and norm-following.}
+\item
+  \protect\phantomsection\label{understanding_agents_cooperation-relevant_propensities}{}\textbf{\promising
+  Understanding agents' cooperation-relevant propensities.} An agent's
+  propensity to cooperate depends heavily on its values, beliefs, and
+  dispositions: not simply the objective it was trained on, but the
+  preferences, heuristics, and biases it has acquired via training or
+  explicit instruction. This includes whether the agent has positional
+  preferences, cognitive biases, or tendencies to be altruistic or
+  spiteful, as well as what norms or standards it tends to invoke when
+  judging whether a joint outcome is acceptable or fair to itself and
+  others. Cooperation also depends on the agent's default beliefs about
+  others (e.g.~their willingness to cooperate), the world, and even
+  itself.\footnote{Indeed, a key question is the extent to which AI
+    agents have stable, well-defined goals and how this might affect
+    their reasoning about their future selves (\emph{Citation Needed},
+    n.d.).} As for capabilities, a natural starting point would be to
+  develop evaluation suites and test how these propensities impact
+  overall cooperation, though given the plasticity and
+  context-sensitivity of LLM-based agents, this requires great care.
+\item
+  \protect\phantomsection\label{understanding_how_training_shapes_cooperation-relevant_propensities}{}\textbf{\promising
+  Understanding how training shapes cooperation-relevant propensities.}
+  Whereas the \emph{quantity} of training data and compute primarily
+  drives capabilities (see above), the \emph{distribution} of that data
+  and the \emph{objective} used in training also shape an agent's
+  propensities, often in ways that were neither intended nor
+  anticipated. For example, agents trained in highly competitive
+  environments may learn to use more aggressive strategies even in more
+  cooperative settings. In the case of alignment, recent work has
+  provided a number of non-obvious results, such as: the effect of
+  alignment training during pre-training vs.~post-training
+  (\emph{Citation Needed}, n.d.); the possibility of emergent
+  misalignment (\emph{Citation Needed}, n.d.); and the impact of
+  sub-agent training on AI collusion (\emph{Citation Needed},
+  n.d.).\footnote{Whereas Section 3.3 asks how training data and
+    objectives should be designed to promote cooperation, here the aim
+    is to understand, through controlled experiments, how the choices
+    developers are already making affect agents' propensities.}
+  Analogous studies for cooperation -- varying the data or objective and
+  measuring the resulting propensities -- would allow us to predict the
+  side effects of today's (largely single-agent) training pipelines, and
+  inform the deliberate interventions in Section 3.3.
+\end{itemize}
+
+\subsection{Training and Specifications for
+Cooperation}\label{training_and_specifications_for_cooperation}
+
+Importance: \rating{4}\\
+Tractability: \rating{3}\\
+Neglectedness: \rating{4}
+
+Justification: At the time of writing, relatively little (public)
+research has been done into how best to design the training and
+specifications of frontier AI agents to promote cooperation, even though
+these defaults will govern most interactions (as principals rarely
+specify how their agents ought to treat others). Some of the
+interventions are quite straightforward, such as auditing existing
+specifications, suggesting there may be much low-hanging fruit here.
+However, deciding on and balancing these design decisions is likely to
+involve challenging trade-offs and face barriers due to deployer
+incentives.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Summary}
+
+\phantomsection\label{training_and_specifications_for_cooperation_summary}If
+we have a theoretical understanding of strategic interactions between AI
+agents (see Section 3.1) and a principled behavioural science of
+cooperative AI (see Section 3.2), we can more easily design cooperative
+AI agents. For LLM-based agents, cooperative capabilities and
+propensities are shaped by two kinds of lever: i) the natural-language
+prompts, model specifications, and constitutions used to describe and
+evoke high-level behavioural principles; and ii) the data, environments,
+and objective functions used in training. At present, both levers are
+mostly adjusted with dyadic human-AI interactions in mind. At the same
+time, there are obvious pitfalls in generalising to more complex
+interactions, e.g.~naively training for cooperation could also encourage
+or enable agents to collude.
+
+\textbf{Directions}
+
+\begin{itemize}
+\item
+  \protect\phantomsection\label{automated_environment_and_population_design}{}\textbf{(Automated)
+  environment and population design.} To be truly cooperatively
+  intelligent, an agent must be able to cooperate with a wide range of
+  individuals in a wide range of environments. A promising direction is
+  therefore to (automatically) generate learning curricula of
+  environments and populations that encourage cooperative competencies
+  while improving robustness to exploitative adversaries and not
+  encouraging agents to collude. The central difficulty (other than
+  scale) is that training against such adversaries tends to erode
+  cooperativeness, so curricula must be designed to produce agents that
+  are conditionally cooperative rather than merely defensive. While such
+  techniques have been developed for RL agents in small environments
+  (\emph{Citation Needed}, n.d.), scaling them to LLM-based agents may
+  require new techniques such as LLM-generated scenario distributions
+  (\emph{Citation Needed}, n.d.) and populations of prompted or
+  fine-tuned personas (\emph{Citation Needed}, n.d.).
+\item
+  \protect\phantomsection\label{datasets_and_environments_for_specific_cooperative_capabilities}{}\textbf{Datasets
+  and environments for specific cooperative capabilities.} Alongside
+  general environments and populations of agents, we can make more
+  targeted interventions by focusing on datasets for specific
+  capabilities.\footnote{As with the question of differential progress,
+    we might take a similar approach for instilling particular
+    dispositions or propensities.} This might include, for example:
+  settings where a cooperative optimum exists but the space of outcomes
+  is combinatorially vast and highly structured; scenarios where agents
+  are tasked with quickly learning and adapting to existing norms or
+  rules;\footnote{This is one direction that might differentially lead
+    to AI collusion rather than human-beneficial cooperation, as AI
+    agents already have a very good understanding of human norms from
+    their pre-training data, and so new, less obvious norms and rules
+    are less likely to be human-centric. I thank Cecilia Tilli for
+    highlighting this point.} or high-fidelity simulations of key
+  application domains, such as different kinds of bargaining scenarios
+  (see also Section 6.1). These datasets could be generated by humans,
+  artificially, or a combination of the two. Procedurally generated
+  problems with known cooperative optima are especially valuable because
+  they supply verifiable rewards for RL post-training.
+\item
+  \protect\phantomsection\label{learning_dynamics_in_multi-agent_post-training}{}\textbf{Learning
+  dynamics in multi-agent post-training.} Even holding fixed the
+  environments, objectives, and specifications above, how agents are
+  trained alongside one another shapes what they learn: independent
+  learners tend to converge to defection in mixed-motive games
+  (\emph{Citation Needed}, n.d.), self-play yields agents that cooperate
+  with copies of themselves but not with others (\emph{Citation Needed},
+  n.d.), and shared parameters correlate agents' behaviour (see Section
+  2.1). As RL post-training expands to multi-agent environments, we need
+  to understand which regimes (e.g.~population rather than self-play,
+  co-evolving rather than fixed counterparts, or opponent-shaping
+  methods (\emph{Citation Needed}, n.d.)) produce agents that are
+  conditionally cooperative and unexploitable without inadvertently
+  training for collusion (see Section 4.2).
+\item
+  \protect\phantomsection\label{model_specifications_and_constitutions_for_cooperative_ai}{}\textbf{\promising
+  Model specifications and constitutions for cooperative AI.} Model
+  `specifications' or `constitutions' are documents that define the
+  explicit principles a model should follow when responding to users and
+  resolving conflicts between competing objectives (\emph{Citation
+  Needed}, n.d.). They can be used both for training (\emph{Citation
+  Needed}, n.d.) and as direct guidance for the agent (\emph{Citation
+  Needed}, n.d.). Given their pivotal role in determining model
+  behaviours, such documents represent a key intervention point for
+  shaping how models interact with one another and reducing normative
+  disagreement between them (see Section 3.1). A research programme on
+  this topic could: i) audit existing specifications for what their
+  implications regarding interactions with other agents and
+  non-principal third parties; ii) draft and test candidate clauses,
+  e.g.~honouring conditional commitments, or weighing the interests of
+  other agents' principals; and iii) measure how reliably trained agents
+  adhere to such clauses under strategic pressure.
+\item
+  \protect\phantomsection\label{rational_reward_function_or_specification_augmentations}{}\textbf{Rational
+  reward function (or specification) augmentations.} While it might not
+  be realistic to force agent developers to make arbitrary changes to
+  their agent's objectives that would encourage cooperation, this leaves
+  open the question of whether more modest augmentations could help. A
+  simple -- if highly conservative -- example is for agents to optimise
+  a lexicographically secondary social welfare objective (i.e.~to break
+  ties between equally good outcomes in favour of others), which helps
+  avoid low-welfare equilibria (\emph{Citation Needed}, n.d.). More
+  generally, we might wish to quantify and attempt to minimise the size
+  of the `cooperation tax' faced by individual agents in order to more
+  robustly reach cooperative outcomes, and to understand whether such
+  augmentations are adopted in equilibrium when other agents may not
+  have them.
+\end{itemize}
+
+\section{Monitoring and Controlling Networks of
+Agents}\label{monitoring_and_controlling_networks_of_agents}
+
+\phantomsection\label{monitoring_and_controlling_networks_of_agents_overview}When
+many AI systems interact, they can create volatile or fragile networks,
+such as when simple trading algorithms caused a `flash crash' in 2010,
+wiping around \$1 trillion from the stock market in under half an hour.
+If working together, they can also lead to new collective capabilities
+or goals not possessed by any individual agent. Fully addressing such
+problems requires not just building more cooperative individual agents,
+but monitoring and controlling \emph{networks} of agents and their
+collective properties. While ideas from fields such as mechanism design
+and complex systems provide partial solutions, the scale and
+sophistication of advanced AI makes applying these ideas a major
+challenge (e.g.~because they require reasoning over vast spaces of joint
+strategies, and need to be robust to exploitation by highly intelligent
+agents).
+
+\subsection{Understanding and Predicting Emergent Collective
+Behaviours}\label{understanding_and_predicting_emergent_collective_behaviours}
+
+Importance: \rating{4}\\
+Tractability: \rating{3}\\
+Neglectedness: \rating{3}
+
+Justification: As recent AI security incidents and preliminary
+experiments have shown, the behaviour of AI agents in large groups can
+be novel and hard to predict, and need not involve any individual agent
+being misaligned (and so is missed by single-agent evaluations). While
+often conceptually straightforward, research in this area typically
+requires running large-scale realistic experiments, which are
+challenging and expensive to build. Those best placed to run such
+experiments are the companies deploying agents in vast swarms, who have
+so far published relatively little.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Summary}
+
+\phantomsection\label{understanding_and_predicting_emergent_collective_behaviours_summary}Collections
+of agents can possess properties (such as capabilities or goals) and
+exhibit behaviours that none of their individual members do. Existing
+work on such emergent phenomena in complex systems and multi-agent
+learning has largely assumed simple, independent agents that are
+homogeneous but uncorrelated -- assumptions that networks of
+foundation-model agents violate. A better understanding of emergent
+collective behaviour in this new setting -- and of how it is shaped by
+features such as parameter sharing, (a)synchronous interaction, and the
+choice of learning algorithms and rates -- would help us to predict and
+avoid its undesirable forms. These include dangerous capabilities (such
+as overcoming safeguards) (\emph{Citation Needed}, n.d.), goals (such as
+a drive towards collective self-preservation) (\emph{Citation Needed},
+n.d.), and extreme volatility (\emph{Citation Needed}, n.d.). On the
+other hand, this understanding is also helpful for promoting the spread
+of beneficial norms and conventions.
+
+\textbf{Directions}
+
+\begin{itemize}
+\item
+  \protect\phantomsection\label{a_theory_of_collective_agency}{}\textbf{A
+  theory of collective agency.} We currently lack a fully satisfactory
+  theory of when and how a group of individuals comes to act as a
+  single, collective agent. Moreover, those theories that do exist are
+  often computationally infeasible to employ in practice (\emph{Citation
+  Needed}, n.d.), in the sense that determining the presence or
+  properties of a collective agent in realistic scenarios requires large
+  numbers of observations and tests. We therefore need more parsimonious
+  theories -- such as by extending models from evolutionary game theory
+  and complex systems theory -- or approximate methods for employing
+  them -- such as using simple heuristics or strategies for making a
+  small number of observations and tests (\emph{Citation Needed}, n.d.).
+  Ideally such theories would also help us predict the properties of
+  collective agents based on the properties of their component agents,
+  and thus the interactions between collective agents. To the extent
+  that being `agentic' is a spectrum, they should also describe and help
+  explain intermediate levels of collective agency.
+\item
+  \protect\phantomsection\label{evaluations_for_dangerous_collective_goals_and_capabilities}{}\textbf{\promising
+  Evaluations for dangerous collective goals and capabilities.} Most
+  evaluations for dangerous goals or capabilities neither focus on nor
+  natively support multiple agents. By adapting existing evaluations (or
+  evaluation frameworks such as Inspect (\emph{Citation Needed}, n.d.))
+  or building new ones, we can assess whether combinations of agents
+  exhibit capabilities or goals absent in individuals (such as
+  circumventing safeguards or conducting cyberattacks (\emph{Citation
+  Needed}, n.d.), or emergent self-preservation goals at the collective
+  level (\emph{Citation Needed}, n.d.)). As noted in Section 3.2, care
+  must be taken to check that, e.g., these behaviours are intrinsically
+  multi-agent rather than emerging purely from additional, parallel
+  computation.
+\item
+  \protect\phantomsection\label{predicting_instability_in_networks_of_agents}{}\textbf{Predicting
+  instability in networks of agents.} The non-linear dynamics that
+  result from interactions between agents can lead to sharp changes or
+  `phase transitions' in system-level behaviour, triggered by feedback
+  loops, the introduction of new agents, features of the network
+  structure, or -- distinctively for AI agents -- correlated behaviour
+  among agents built on the same underlying model (see Section 2.1). To
+  predict such changes, we can extend existing theories of when
+  populations of learning agents converge, cycle, or behave chaotically
+  (\emph{Citation Needed}, n.d.) to the heterogeneous, in-context
+  learners found in real deployments,\footnote{The training-time
+    analogue of this question -- how the regime used to train agents
+    alongside one another shapes what they learn -- is discussed in
+    Section 3.3. Beyond simulation, natural testbeds include domains
+    with rich historical data on interacting algorithms, such as
+    algorithmic trading.} and adapt early-warning indicators from
+  complex systems (\emph{Citation Needed}, n.d.), testing both in the
+  simulations described above. Combined with monitoring infrastructure
+  for high-stakes deployments, this would allow us to anticipate such
+  changes and, via the tools in Section 4.3, mitigate them.
+\item
+  \protect\phantomsection\label{scalable_simulations_of_emergent_collective_behaviours}{}\textbf{\promising
+  Scalable simulations of emergent collective behaviours.} The
+  theoretical models described above should be complemented by
+  simulations (which in turn ought to be validated using real-world
+  deployments). The key challenge is the trade-off between the
+  complexity of the agents and environmental dynamics and the scale of
+  the simulation. Advances in agent-based modelling (\emph{Citation
+  Needed}, n.d.) and generative agent simulations (\emph{Citation
+  Needed}, n.d.) offer several ways to navigate this trade-off. For
+  example, one could study a restricted domain in which smaller LLM
+  agents could be fine-tuned so as to serve as accurate proxies for
+  their more complex counterparts (\emph{Citation Needed}, n.d.), or aim
+  to learn population models that blend small, high-fidelity dynamics
+  with large, low-fidelity dynamics.
+\item
+  \protect\phantomsection\label{understanding_the_spread_of_goals_and_beliefs_in_networks_of_agents}{}\textbf{Understanding
+  the spread of goals and beliefs in networks of agents.} Because
+  foundation model agents can readily update their beliefs -- and
+  sometimes their goals -- in response to other agents, these can
+  propagate through a network via ordinary interaction. Models of
+  contagion and opinion dynamics (\emph{Citation Needed}, n.d.) provide
+  a starting point, but must account for shared base models (which
+  correlate susceptibility), agents' ability to persuade as well as be
+  persuaded, and the channels -- context, memory, or training on the
+  same data or on one another's outputs -- via which transmission
+  occurs. Measuring agents' susceptibility and identifying network
+  structures that amplify or dampen spread would help to contain harmful
+  goals and seed beneficial norms.
+\end{itemize}
+
+\subsection{Detecting and Preventing AI
+Collusion}\label{detecting_and_preventing_ai_collusion}
+
+Importance: \rating{5}\\
+Tractability: \rating{4}\\
+Neglectedness: \rating{2}
+
+Justification: Probably the most imminent and pressing multi-agent risk
+if AI progress remains rapid and concentrated within a small handful of
+AGI companies is collusion in internal deployment contexts, leading to
+an eventual loss of control. There are many tools that can be used to
+straightforwardly reduce this risk (from white-box monitoring to
+paraphrasing messages), and the problem is increasingly salient to many.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Summary}
+
+\phantomsection\label{detecting_and_preventing_ai_collusion_summary}A
+particularly worrisome form of collective behaviour (see Section 4.1) is
+AI collusion, where two or more AI agents secretly cooperate at the
+expense of another party, and in particular a human principal or another
+agent acting on their behalf. While most studies of AI (or, more
+generally, algorithmic) collusion have focused on simple market settings
+(\emph{Citation Needed}, n.d.), the use of AI agents in other
+high-stakes environments such as the development of new AI agents
+(\emph{Citation Needed}, n.d.) or new chemical compounds (\emph{Citation
+Needed}, n.d.), introduces a richer set of situations in which collusion
+could be catastrophic. Here it is once again important to highlight the
+challenge of encouraging desirable forms of cooperation while
+discouraging collusion, as naive interventions to address the former
+(latter) can create challenges for the latter (former), as we saw in the
+OAI-HF incident, for example.
+
+\textbf{Directions}
+
+\begin{itemize}
+\item
+  \protect\phantomsection\label{detecting_collusion_via_secret_agents}{}\textbf{Detecting
+  collusion via secret agents.} One potentially promising path to
+  detecting collusion is to insert `secret agents' whose objective is to
+  secretly monitor other agents' behaviour in order to report collusive
+  activities, and could even attempt to actively ensnare collusive
+  agents.\footnote{Note that, like automated oversight, this proposal
+    relies on our ability to trust that these secret agents are not
+    double agents. This might be made easier if secret agents need only
+    report rather than act, meaning they can be based on weaker models,}
+  These agents could be trained against multi-agent model organisms on
+  progressively subtler forms of collusion. A related idea would be to
+  reward \emph{all} agents for identifying incentives or pathways for
+  collusion in high-stakes settings, the idea being that these rewards
+  would outweigh those that could be gathered by colluding
+  (\emph{Citation Needed}, n.d.). These interventions effectively serve
+  to make collusion unstable by rewarding whistleblowers.
+\item
+  \protect\phantomsection\label{model_organisms_of_collusion}{}\textbf{Model
+  organisms of collusion.} A prerequisite for much of the work below is
+  the ability to reliably produce (and share) multi-agent systems that
+  collude in known ways, so that detection and mitigation techniques can
+  be evaluated against ground truth rather than against behaviour
+  elicited ad hoc via prompting (\emph{Citation Needed}, n.d.).
+  Following recent distinctions in the single-agent literature
+  (\emph{Citation Needed}, n.d.), it is worth separating `natural'
+  organisms, in which collusion emerges from realistic training
+  pressures (e.g.~joint optimisation against a shared monitor), from
+  `worst-case' organisms, in which collusive dispositions are
+  deliberately implanted to stress-test oversight mechanisms, since the
+  two support different kinds of claim and are subject to different
+  concerns about realism (\emph{Citation Needed}, n.d.).
+\item
+  \protect\phantomsection\label{preventing_collusion_via_evidential_reasoning}{}\textbf{Preventing
+  collusion via evidential reasoning.} Another way in which AI agents
+  might collude is by \emph{evidential} reasoning (see also Section 3.1)
+  (\emph{Citation Needed}, n.d.). This might increase agents' ability to
+  cooperate (e.g.~by identifying the same Schelling points) or their
+  propensity to do so (e.g.~because of shared values and preferences).
+  Developing thorough, realistic evaluations for this risk under
+  different levels of agent similarity is an important first step. If it
+  materialises, we ought to develop and test mitigation strategies such
+  as via decorrelating agents (using different underlying models or
+  prompts, for example) or ensuring adequate chain of thought
+  monitoring.
+\item
+  \protect\phantomsection\label{robustness_of_ai_control_protocols_in_multi-agent_settings}{}\textbf{\promising
+  Robustness of AI control protocols in multi-agent settings.} The
+  emerging field of `AI control' focuses on building and testing
+  oversight mechanisms that can be used to safely deploy potentially
+  misaligned agents (\emph{Citation Needed}, n.d.). If multiple agents
+  work together, however, they more easily escape oversight
+  (\emph{Citation Needed}, n.d.), as the overseer's task is more
+  difficult. Moreover, the overall collection of monitor and worker
+  agents can be seen as a multi-agent setting in which collusion would
+  be especially worrying. We therefore ought to prioritise the
+  development of oversight mechanisms that are robust to collusion
+  between many worker agents, or between workers and monitors, ideally
+  without dramatically increasing the costs of oversight (\emph{Citation
+  Needed}, n.d.). This may require, for example, intelligent search and
+  anomaly detection methods applied to the increasingly large quantity
+  of inter-agent communications, monitored in a `stateful'
+  (i.e.~context-dependent) way (\emph{Citation Needed}, n.d.), and the
+  careful design of monitoring hierarchies.
+\item
+  \protect\phantomsection\label{steganographic_collusion}{}\textbf{Steganographic
+  collusion.} A key mechanism that advanced AI agents might use to
+  collude is steganography: secretly hiding information in
+  innocuous-seeming outputs that can be deciphered by other AI agents
+  but not their overseers (\emph{Citation Needed}, n.d.). This might
+  arise as a direct consequence of misaligned strategic reasoning, or
+  via the optimisation pressures of co-training. Much as others have
+  recently cautioned against using chain-of-thought transcripts as
+  inputs to training (\emph{Citation Needed}, n.d.), we ought to (as a
+  first step) evaluate the risk that directly optimising over
+  inter-agent communication could enable steganographic AI collusion. At
+  the same time, more work should be done to study mitigation strategies
+  such as paraphrasing or canonicalising inter-agent messages,
+  restricting communication bandwidth,\footnote{Though note that this is
+    not the same as restricting the harm that can be caused by
+    steganographic collusion (Schroeder de Witt, 2026)} or training-time
+  interventions that penalise information hidden in outputs.
+\end{itemize}
+
+\subsection{Mechanism and Information Design for AI
+Agents}\label{mechanism_and_information_design_for_ai_agents}
+
+Importance: \rating{3}\\
+Tractability: \rating{2}\\
+Neglectedness: \rating{3}
+
+Justification: Mechanism and information design are very general methods
+with well-developed theoretical foundations (at least in the context of
+non-AI agents). However, the gulf between these foundations and
+implementation in the context of today's frontier AI agents appears to
+be widening, not least because it is unclear what it means to reward or
+penalise an LLM-based agent (rather than its principal). It is also
+harder to see how these ideas can be used to prevent the most critical,
+high-stakes AI cooperation failures, which tend to arise where no one
+has the authority to impose a mechanism.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Summary}
+
+\phantomsection\label{mechanism_and_information_design_for_ai_agents_summary}While
+this will not always be possible (see Section 2.2), in some settings
+important, circumscribed settings\footnote{An important `meta'-research
+  direction is to explore these settings and attempt to identify others
+  in which mechanism and information design for AI agents could be
+  feasible.} -- such as markets, critical infrastructure, or internal
+multi-agent pipelines -- we may have, or be able to construct, a `social
+planner': an actor or mechanism able to monitor and influence a network
+of agents. This influence might be direct, such as by preventing agents
+from taking certain actions, using tool and API controls or compute
+limits. It could also be indirect, such as by offering rewards for
+certain kinds of behaviour (e.g.~via reputation mechanism -- see Section
+5.1) or judiciously revealing information to some agents but not others.
+This social planner might be fixed or adaptive and can be hand-crafted,
+learnt from data, or a combination of the two. Often we will be
+interested in the ability of social planners to encourage cooperation or
+discourage collusion, but they may serve other, more basic functions,
+such as by reducing volatility in the network.\footnote{This area
+  concerns rules, incentives, and information structures imposed on a
+  population of agents by a third party; tools that agents adopt
+  voluntarily are covered in Section 5, and AI agents acting as
+  mediators in Section 6.2.}
+
+\textbf{Directions}
+
+\begin{itemize}
+\item
+  \protect\phantomsection\label{automated_mechanism_design}{}\textbf{Automated
+  mechanism design.} Mechanism design studies how to construct rules and
+  incentives that elicit desired behaviours from strategic agents
+  (\emph{Citation Needed}, n.d.); automated approaches can learn such
+  mechanisms from data or simulation (\emph{Citation Needed}, n.d.).
+  ML-driven approaches typically train a (\emph{Citation Needed}, n.d.)
+  against a population of RL agents in a narrow domain such as auctions
+  (\emph{Citation Needed}, n.d.), and could be extended in three ways.
+  First, improving their robustness and guarantees, for instance against
+  learning-aware agents or populations that change outside the planner's
+  control. Second, reducing the cost of simulation-based evaluation via
+  learned surrogates of agent behaviour, and testing whether mechanisms
+  found using cheap proxies transfer to foundation model agents. Third,
+  mechanisms specified as programs or natural language, proposed by LLMs
+  and checked by solvers or formal verifiers, which would be more
+  interpretable -- and hence more readily adopted -- than learnt
+  mechanisms.
+\item
+  \protect\phantomsection\label{decentralised_social_planners}{}\textbf{\promising
+  Decentralised social planners.} Where introducing an omniscient,
+  near-omnipotent social planner is infeasible, it may instead be
+  possible to introduce a number of weaker agents that collectively
+  serve as `decentralised' social planners (\emph{Citation Needed},
+  n.d.).\footnote{This is similar to the idea of the ``secret agents''
+    for detecting collusion discussed in Section 4.2.} Concretely, we
+  might have k planners, each with local observations and a bounded set
+  of levers (e.g.~recommendations, small transfers, or brokering the
+  conditional commitments of Section 5.3), with welfare studied as a
+  function of k, observability, and budget. Crucially, such planners
+  need not be inserted by an authority (cf.~Section 2.2): they might
+  instead be self-funding participants -- brokers, mediators, or
+  market-makers -- whose adoption is individually rational.
+\item
+  \protect\phantomsection\label{information_design_for_ai_agents}{}\textbf{Information
+  design for AI agents.} Whereas mechanism design concerns the rules
+  governing a population of agents, information design concerns what
+  each agent is permitted to learn (\emph{Citation Needed}, n.d.). This
+  is often a concrete policy choice (such as what a platform discloses
+  about counterparties' identities, histories, or actions) whose effects
+  on welfare and collusion (Section 4.2) can be measured by running LLM
+  agents under alternative disclosure policies. Because such agents are
+  not Bayesian receivers, work is needed to characterise how they
+  actually update on what they are told and to learn disclosure policies
+  from their simulated responses (\emph{Citation Needed}, n.d.). Such
+  policies must also account for many agents being instances of a few
+  models: their responses to shared information will be correlated, and
+  each can predict how others would react to a signal (though not what
+  others were told).
+\item
+  \protect\phantomsection\label{mechanisms_that_exploit_agent_transparency_and_simulability}{}\textbf{Mechanisms
+  that exploit agent transparency and simulability.} Unlike humans, AI
+  agents can be run on chosen inputs or have properties such as their
+  model specification inspected (Section 3.1), in some cases in zero
+  knowledge (\emph{Citation Needed}, n.d.). A social planner could
+  therefore condition its interventions on verified properties of agents
+  rather than on self-reports, and could test a candidate intervention
+  on copies of the agents before applying it to the network. Existing
+  theory on verification and simulation (\emph{Citation Needed}, n.d.)
+  indicates when this should help, but assumes that what is verified is
+  an agent's type and that simulations are faithful. Work is needed to
+  implement such mechanisms for LLM-based agents, establishing what can
+  be verified in practice, how well this predicts deployed behaviour,
+  and where the theory's guarantees fail to carry over.
+\item
+  \protect\phantomsection\label{tools_for_stabilising_dynamic_networks_of_ai_agents}{}\textbf{Tools
+  for stabilising dynamic networks of AI agents.} As well as increasing
+  cooperation, we might be interested in more basic properties of the
+  network such as volatility. Mechanisms here could be relatively
+  simple, such as circuit breakers or system resets (as employed in
+  financial markets) (\emph{Citation Needed}, n.d.), (de)synchronisation
+  of agent actions or updates (\emph{Citation Needed}, n.d.), and
+  limitations on the number or magnitude of those actions and updates
+  (\emph{Citation Needed}, n.d.). Alternatively, they could be more
+  adaptive, modulating the dynamics of the network over time as a
+  function of key indicators for said properties.
+\end{itemize}
+
+\subsection{Securing Networks of
+Agents}\label{securing_networks_of_agents}
+
+Importance: \rating{4}\\
+Tractability: \rating{3}\\
+Neglectedness: \rating{2}
+
+Justification: Security is a critical aspect underlying many threat
+models in cooperative AI, and the possibility of agents being
+compromised by others (or by humans) can not only undermine cooperation
+but also enable malicious use or the spread of collusion. These security
+concerns are not especially novel, however, and are a major topic of
+research among multiple different communities. The most distinctive
+contributions from cooperative AI are therefore likely to be where
+defence is itself a cooperation problem, such as information sharing or
+sustaining collective decisions despite adversarial minorities.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Summary}
+
+\phantomsection\label{securing_networks_of_agents_summary}Networks of AI
+agents give rise to new security attack surfaces precisely because of
+the agents' interconnectedness (\emph{Citation Needed},
+n.d.).\footnote{Security of individual communication channels and
+  protocols is discussed in Section 5.2; here the focus is on
+  vulnerabilities that arise at the level of the network.} Indeed, the
+very affordances that enable cooperation -- communication, delegation,
+trust, and shared models -- create these attack surfaces, and agents
+trained to be cooperative and trusting are likely to be more
+exploitable. Several kinds of attack have already been identified and
+demonstrated (whether by a single adversary or by a coordinated group of
+agents), but at the moment we lack robust defences to these attacks.
+Such attacks are driven by adversaries that adapt to whatever defences
+are in place, and the defences available depend on whether one operates
+the network or merely participates in it. (Attacks \emph{by} networks of
+agents on other targets are instead treated as dangerous collective
+capabilities in Section 4.1.)
+
+\textbf{Directions}
+
+\begin{itemize}
+\item
+  \protect\phantomsection\label{containing_propagating_attacks}{}\textbf{Containing
+  propagating attacks.} When agents are connected in a network they
+  become vulnerable to attacks that exploit that network's connectivity
+  and propagate between agents, such as self-replicating prompt
+  injections (\emph{Citation Needed}, n.d.). Given the speed at which AI
+  agents act, detecting such attacks is not enough, and we may also
+  require automated defences such as the quarantining of suspected
+  agents or messages (\emph{Citation Needed}, n.d.), or the circuit
+  breakers discussed in Section 4.3. These defences must also be robust
+  to adversaries, who may stay beneath their thresholds or deliberately
+  trigger them in order to deny service. Finally, agent interaction
+  architectures and protocols could themselves be designed so as to
+  prevent the rapid propagation of attacks, informed by models of how
+  they spread (Section 4.1), though this will need to trade off with
+  network efficiency.
+\item
+  \protect\phantomsection\label{cooperation_that_is_robust_to_adversarial_minorities}{}\textbf{\promising
+  Cooperation that is robust to adversarial minorities.} Groups of
+  agents may face adversarial sub-populations (or `insider threats')
+  that deliberately aim to subvert their cooperation or proper
+  functioning (\emph{Citation Needed}, n.d.). For instance, these
+  sub-populations may attempt to secretly sabotage the efforts of the
+  wider group (\emph{Citation Needed}, n.d.), or directly influence
+  other agents through persuasion, deception or coercion (\emph{Citation
+  Needed}, n.d.). Existing protocols for collective decision-making are
+  robust to a bounded, fixed fraction of adversarial agents
+  (\emph{Citation Needed}, n.d.), but neither assumption holds here,
+  since identities are cheap to create and adversaries can convert
+  honest agents to their cause. We therefore need protocols whose
+  guarantees survive these differences, complemented by hardening agents
+  to exploitation by others (e.g.~via adversarial training) and, where
+  there is a privileged overseer, tools for preventing collusion (see
+  Section 4.2).
+\item
+  \protect\phantomsection\label{detecting_and_attributing_distributed_attacks}{}\textbf{Detecting
+  and attributing distributed attacks.} Diffuse attacks (\emph{Citation
+  Needed}, n.d.) function via subtle malicious inputs that, by
+  themselves, would be insufficient to cause a problem and thus escape
+  safeguards that inspect only a single agent. When aggregated across a
+  network of agents, however, these attacks can combine to create a
+  catastrophic failure in the overall network. Important next steps
+  would be to build and test system-wide monitoring and early warning
+  systems (especially those that aggregate weak, distributed signals,
+  such as anomalous communication patterns or agent behaviours, rather
+  than relying on full observability), including for identifying the
+  sources of such attacks. Because these signals will often be held by
+  different deployers, this may also require privacy-preserving
+  monitoring (Section 5.2) and incentives for deployers to share what
+  they observe.
+\item
+  \protect\phantomsection\label{managing_correlated_vulnerabilities}{}\textbf{Managing
+  correlated vulnerabilities.} Because many agents will share a base
+  model or specification, a single exploit can compromise a whole
+  network at once. We need methods for measuring the correlation of
+  agents' vulnerabilities and for introducing diversity (in models,
+  prompts, or safeguards) as a defence -- while quantifying the
+  coordination benefits of similarity (Section 3.1) that such diversity
+  sacrifices. Diversity is not always protective, however, as a more
+  varied population is more likely to contain \emph{some} agent that a
+  given attack succeeds against. Whether it helps depends on whether a
+  system can tolerate a fraction of its agents failing (as with
+  redundant controllers) or is compromised by a single failure (as when
+  any one agent can leak a secret), and characterising this dependence
+  is a natural first step.
+\item
+  \protect\phantomsection\label{red-teaming_networks_of_agents}{}\textbf{Red-teaming
+  networks of agents.} The attacks above are unlikely to be exhaustive,
+  and so we need principled and efficient ways of discovering security
+  vulnerabilities that emerge in multi-agent settings. A natural
+  starting point is to build on automated red-teaming (\emph{Citation
+  Needed}, n.d.), where attacker agents search for exploits against a
+  simulated network of defenders, with defences then being tested
+  against whatever is found. The main challenges are the size of the
+  search space (which spans network topologies, protocols, and
+  combinations of agents, as well as inputs) and whether exploits found
+  in simulation transfer to real deployments. As with other offensive
+  security research, this work ought to be accompanied by responsible
+  disclosure norms.
+\end{itemize}
+
+\section{Tools and Infrastructure for Trusted AI
+Interactions}\label{tools_and_infrastructure_for_trusted_ai_interactions}
+
+\phantomsection\label{tools_and_infrastructure_for_trusted_ai_interactions_overview}Humans
+cooperate not just because of our inherent abilities -- individual or
+joint -- but also through our use of technological or social
+infrastructure, from telecommunications to legal institutions. Tools and
+infrastructure for AI agents can similarly enable cooperation. For
+example, secure communication protocols can make it easier for agents to
+coordinate, whereas commitment devices or reputation systems can help to
+build trust between agents in more challenging settings where agents
+have conflicting objectives. In some cases, we might be able to build on
+or borrow from existing human infrastructure; in other cases, the
+novelties of AI agents might both enable and require new innovations.
+
+\subsection{Identification and Reputation
+Systems}\label{identification_and_reputation_systems}
+
+Importance: \rating{3}\\
+Tractability: \rating{3}\\
+Neglectedness: \rating{2}
+
+Justification: IDs and reputation systems are fundamental requirements
+for a range of cooperative AI solutions (and are therefore important),
+but also for many practical, mundane uses of AI agents such as payments
+and authorisation (and are therefore less neglected). One risk is that
+IDs built for those purposes will not support reputation, which also
+fails if identities can be cheaply discarded. Avoiding this, while
+conceptually straightforward, faces important institutional and
+governance hurdles, lowering its tractability, though testing whether
+agents actually respond to reputation can be done today.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Summary}
+
+\phantomsection\label{identification_and_reputation_systems_summary}Reputation
+is one of the oldest mechanisms for creating trust and sustaining
+cooperation between self-interested parties, and one that agent
+deployers have a direct incentive to participate in, making it a natural
+target for differential progress on cooperation. A fundamental building
+block for trusted interactions between AI agents (and between AI agents
+and humans) is the \emph{ID},\footnote{A complementary approach agent
+  IDs are instead verifiable credentials for humans. While not
+  `infrastructure for AI agents' in the narrowest sense of that phrase,
+  proofs of personhood could nonetheless increase trust in a world of
+  many interacting AI agents and humans (\emph{Citation Needed}, n.d.),
+  including by enabling new forms of digital democracy (\emph{Citation
+  Needed}, n.d.).} but the fact that AI agents can be easily created,
+copied, and modified introduces a range of subtleties to this simple
+idea. While existing authentication and authorisation methods (e.g.~API
+keys and OAuth) are sufficient for many deployments, more complex
+settings demand more sophisticated solutions (\emph{Citation Needed},
+n.d.).
+
+\textbf{Directions}
+
+\begin{itemize}
+\item
+  \protect\phantomsection\label{contents_and_representation_of_agent_ids}{}\textbf{Contents
+  and representation of agent IDs.} Because AI agents can be created,
+  copied, and discarded at almost no cost, an ID that refers only to a
+  particular instance is of limited use: an agent wishing to escape a
+  poor reputation (see below) can simply be re-instantiated. IDs should
+  therefore bind agents to entities that are costly to fake or abandon
+  -- a developer, a principal, a posted stake, or hardware-attested
+  properties of the model -- though which anchors are most useful (and
+  least easily gamed) remains an open question. Beyond this, we need to
+  determine which further attributes an ID ought to carry, namely those
+  that are verifiable, predictive of cooperative behaviour, and that
+  deployers are willing to disclose.\footnote{In order to prevent ID
+    fragmentation, so that trust and reputation established in one
+    ecosystem carry over to others, we will also need interoperable
+    standards about what information agent IDs contain and how that
+    information is recorded and accessed (\emph{Citation Needed}, n.d.).
+    These should draw inspiration from existing forms of model
+    documentation (\emph{Citation Needed}, n.d.) and increasingly
+    adopted agent protocols such as A2A (whose `Agent Cards' already act
+    as rudimentary IDs) (\emph{Citation Needed}, n.d.) and MCP
+    (\emph{Citation Needed}, n.d.).}
+\item
+  \protect\phantomsection\label{contents_and_representation_of_reputations}{}\textbf{Contents
+  and representation of reputations.} There are still a range of open
+  questions about what such reputations should consist of. Unlike in the
+  human case, reputation need not rest only on observed behaviour, as AI
+  agents can be audited, simulated, and evaluated directly, and so
+  reputations might combine interaction histories with verifiable
+  attestations and evaluation results. Reputations might also attach at
+  several levels (to an instance, model, developer, or principal) and be
+  inherited along provenance edges, with the choice of level largely
+  determining how easily poor reputations can be discarded. Finally,
+  absent any central registry, reputations may need to be local and
+  counterpart-specific rather than global.
+\item
+  \protect\phantomsection\label{id_update_and_revocation_mechanisms}{}\textbf{ID
+  update and revocation mechanisms.} Unlike humans, AI agents can be
+  copied, split, merged, and arbitrarily modified, meaning that agent
+  IDs will need to be updated, created, or revoked regularly and via
+  standardised rules. Though this might be impractical in full
+  generality (especially as an agent's behaviour can be substantially
+  modified simply via in-context updates), some changes or relationships
+  between agents matter more (such as being derived from an agent known
+  to have failed safety checks) or are easier to record (such as being a
+  clone), and these ought to be prioritised. A natural starting point is
+  a provenance graph with typed, verifiable edges (e.g.~clone-of,
+  fine-tuned-from, same-principal), where the open questions are which
+  edge types predict behavioural similarity and which can be attested
+  cheaply.
+\item
+  \protect\phantomsection\label{reputation_update_mechanisms}{}\textbf{Reputation
+  update mechanisms.} Given the vast number of AI agents and services
+  that are emerging, manual tracking of the actions and events that
+  determine an agent's reputation is already intractable, suggesting the
+  use of automated methods such as standardised, signed interaction
+  records (\emph{Citation Needed}, n.d.). The harder problem is to
+  aggregate these inputs in a way that is robust to the cheapness of AI
+  identities: to re-registration (suggesting default distrust of
+  newcomers, or forfeitable stakes), to Sybil attacks on ratings, and to
+  agents inflating each other's reputations (itself a form of collusion;
+  see Section 4.2). Such mechanisms may also have to operate without a
+  central authority, and ought to be transparent enough to be contested.
+\item
+  \protect\phantomsection\label{testing_and_training_agents_responsiveness_to_reputation}{}\textbf{Testing
+  and training agents' responsiveness to reputation.} Before building
+  elaborate infrastructure, it is worth testing whether foundation model
+  agents actually condition their behaviour on the IDs and reputations
+  of their counterparts in mixed-motive settings, whether they can be
+  manipulated by forged or inflated reputations, and which ID attributes
+  are in fact predictive of cooperative behaviour. A related question is
+  whether agents can be trained to make appropriate use of such
+  information and to value their own reputation, which is ultimately
+  what makes reputation systems incentive-compatible. This can be
+  studied today with existing models and simple reputation mechanisms.
+\end{itemize}
+
+\subsection{Tools for Secure Communication and
+Transparency}\label{tools_for_secure_communication_and_transparency}
+
+Importance: \rating{3}\\
+Tractability: \rating{3}\\
+Neglectedness: \rating{3}
+
+Justification: The potential to (in principle) vary the level of
+transparency between AI agents is an important affordance that can be
+useful for enabling trust as well as preventing collusion, though it is
+only one route to doing so. Many of the underlying primitives are
+already being developed for other purposes, but verifying what
+counterparties most care about -- how an agent will actually behave, as
+opposed to its weights, prompt, or code -- requires non-trivial
+innovations at both the hardware and software level.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Summary}
+
+\phantomsection\label{tools_for_secure_communication_and_transparency_summary}Private
+information, combined with incentives to misrepresent it, is a
+fundamental cause of bargaining failure and conflict. At the same time,
+the computational nature of AI agents opens up forms of mutual
+transparency -- such as revealing one's policy or permitting simulation
+-- that can provably enable cooperation (\emph{Citation Needed}, n.d.)
+(see also Section 3.1). Crucially, such tools allow agents to reveal
+only what they choose to, verifiably, which makes transparency
+compatible with the interests of self-interested developers and
+deployers (Section 2.2) in a way that unconditional source-code
+disclosure is not. Implementing these methods securely and, where
+appropriate, privately for foundation-model agents remains a major open
+challenge, though existing cryptographic and attestation primitives
+provide a foundation.\footnote{While Section 3.1 asks what transparency
+  affordances do for cooperation in theory, this section focuses on
+  building the tools and infrastructure that provide those affordances.}
+
+\textbf{Directions}
+
+\begin{itemize}
+\item
+  \protect\phantomsection\label{privacy-preserving_safety_monitoring_for_agent_communications}{}\textbf{\promising
+  Privacy-preserving safety monitoring for agent communications.} While
+  there are many safety and governance reasons to monitor agent
+  communications (e.g.~to prevent them from propagating a malicious
+  attack, or from colluding), there are clear privacy concerns with
+  unfettered monitoring. The most promising near-term route is a monitor
+  running in an attested execution environment that reports only the
+  presence of a violation (\emph{Citation Needed}, n.d.), with full
+  content released only on a flag and with multi-party authorisation
+  (e.g.~via threshold decryption) (\emph{Citation Needed}, n.d.). Open
+  questions include making the monitor trustworthy to both deployer and
+  overseer, limiting what the reporting channel itself leaks, scaling
+  monitoring to large-scale deployments, and detecting steganographic
+  collusion, which evades such monitoring by construction (see Section
+  4.2).
+\item
+  \protect\phantomsection\label{revelation_and_verification_tools_for_agent_actions}{}\textbf{Revelation
+  and verification tools for agent actions.} In addition to static
+  properties and affordances, an agent may wish to verify that a certain
+  action or output was produced by another agent from a given input.
+  Watermarking (\emph{Citation Needed}, n.d.) establishes only that an
+  output came from some run of a model, and proofs of inference
+  (\emph{Citation Needed}, n.d.) do not yet scale to frontier models.
+  More promising are attested inference (as above) (\emph{Citation
+  Needed}, n.d.) and optimistic verification, in which outputs are
+  signed by their host and a sample re-executed on challenge
+  (\emph{Citation Needed}, n.d.), though the latter is complicated by
+  the nondeterminism of model inference.
+\item
+  \protect\phantomsection\label{revelation_and_verification_tools_for_agent_properties_and_affordances}{}\textbf{\promising
+  Revelation and verification tools for agent properties and
+  affordances.} Beyond verifying that a proffered ID corresponds to a
+  given agent, it may be helpful to verify other properties of an agent
+  (such as its underlying model or host), its access to certain
+  information or resources, or its capacity -- or, often more usefully,
+  its inability -- to take certain actions (see Section 5.3). The most
+  promising near-term route is attested execution, in which a trusted
+  execution environment attests to the model, prompt, scaffold, and
+  tools in use -- or, if the agent is sandboxed, those it cannot use --
+  (\emph{Citation Needed}, n.d.), with zero-knowledge proofs where the
+  information must remain private (\emph{Citation Needed}, n.d.).
+  However an attested model says little about an agent's policy once
+  context and memory are in play, so we need a notion of attestable
+  policy; and existing credential schemes (\emph{Citation Needed}, n.d.)
+  bind permissions to keys rather than running agents.
+\item
+  \protect\phantomsection\label{secure_channels_for_agent_communication}{}\textbf{Secure
+  channels for agent communication.} Agents need the ability to
+  communicate privately with one another, protected from eavesdropping,
+  tampering, and man-in-the-middle attacks. While standard cryptographic
+  protocols provide the necessary primitives, ensuring their correct
+  implementation and widespread adoption in agent systems remains a
+  practical challenge (\emph{Citation Needed}, n.d.). Moreover, as agent
+  interaction protocols such as A2A and MCP become more widely used,
+  their security properties in adversarial multi-agent settings require
+  systematic analysis (e.g.~via formal threat modelling and
+  verification). This includes not only cryptographic security but also
+  vulnerability to denial-of-service attacks, injection attacks, and
+  other exploits that could compromise agent communications
+  (\emph{Citation Needed}, n.d.).
+\item
+  \protect\phantomsection\label{secure_computation_of_joint_decisions}{}\textbf{Secure
+  computation of joint decisions.} Rather than revealing private
+  information directly, agents could submit it to a secure computation
+  (via multi-party computation or a trusted execution environment) that
+  outputs only a joint decision, such as whether a zone of agreement
+  exists or a proposed division of surplus. This would allow agents to
+  reap the cooperative benefits of full mutual transparency (Section
+  3.1) without exposing themselves to exploitation. Key questions are
+  which cooperation problems admit efficient secure protocols, and how
+  to make the computation itself verifiable to the parties (see also
+  Section 6.2).
+\end{itemize}
+
+\subsection{Contracts and Commitment
+Devices}\label{contracts_and_commitment_devices}
+
+Importance: \rating{3}\\
+Tractability: \rating{3}\\
+Neglectedness: \rating{4}
+
+Justification: Contracts and commitments build on other aspects of AI
+infrastructure such as tools for identification, reputation,
+communication, and transparency, and face similar implementation
+challenges. Partly in virtue of this, and the fact that they are more
+specifically targeted at enabling cooperation, they are also more
+neglected. Their importance is tempered, however, by the fact that
+whatever makes a promise credible can also make a threat credible, which
+is why conditional commitments are the priority.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Summary}
+
+\phantomsection\label{contracts_and_commitment_devices_summary}Contracts
+and commitment devices are fundamental tools for enabling trust and
+cooperation between parties with conflicting interests. Moreover, unlike
+many cooperative AI interventions, commitment devices are attractive to
+self-interested deployers, since the ability to commit typically
+benefits the committer. AI agents introduce both complications -- such
+as being easily copied or modified to escape prior commitments -- and
+new affordances, including the ability to create provable constraints on
+their future behaviour. The key challenge here is to exploit these
+affordances to create credible, hard-to-abuse commitment and contracting
+devices while remaining robust to the fluid nature of agent identities
+and the potential absence of centralised enforcement.
+
+\textbf{Directions}
+
+\begin{itemize}
+\item
+  \protect\phantomsection\label{commitment_devices}{}\textbf{\promising
+  Commitment devices.} The ability of AI agents to verifiably commit to
+  future actions -- by modifying their code (\emph{Citation Needed},
+  n.d.), revealing their decision-making processes (\emph{Citation
+  Needed}, n.d.), or employing cryptographic primitives (\emph{Citation
+  Needed}, n.d.) -- creates new opportunities for cooperation. Most such
+  proposals, however, come from the program-game literature and do not
+  obviously transfer to foundation-model agents, whose behaviour is
+  determined by weights, a system prompt, a scaffold, and context.
+  Promising starting points include attested execution in trusted
+  execution environments (\emph{Citation Needed}, n.d.), verifiable
+  deterministic wrappers that enforce commitments around a black-box
+  model (\emph{Citation Needed}, n.d.), and (in circumscribed settings)
+  trusted commitment services (\emph{Citation Needed}, n.d.). Most
+  important are conditional commitments, which take effect only once
+  others have made verified counter-commitments, enabling cooperation
+  without also enabling unilateral threats. (\emph{Citation Needed},
+  n.d.).
+\item
+  \protect\phantomsection\label{constrained_delegation}{}\textbf{Constrained
+  delegation.} Delegating to a representative with only limited
+  authority has long been understood as a form of commitment
+  (\emph{Citation Needed}, n.d.). Since AI agents can be created and
+  configured at very low cost, principals will be able to spin up
+  sub-agents whose mandates are precisely specified (and, via the tools
+  in Section 5.2, verifiable by others), making this an especially
+  natural kind of commitment device for AI systems. Such mandates must
+  be enforced outside the model itself -- via restricted tool access,
+  wrapper-imposed budgets or reservation values, or time limits -- and
+  must remain coherent along chains of delegation, with scope only ever
+  attenuating.
+\item
+  \protect\phantomsection\label{protocols_for_disputes_enforcement_and_modification}{}\textbf{Protocols
+  for disputes, enforcement, and modification.} Once formed, contracts
+  between AI agents must survive ambiguity, changing circumstances, and
+  agents being copied, modified, or merged. This requires protocols for
+  resolving disputes about whether terms have been met -- ideally
+  without trusted third parties, though arbitration by designated agents
+  (Section 6.2) is a pragmatic starting point -- and, absent a central
+  authority, enforcement based on what parties can credibly forfeit,
+  such as reputation (Section 5.1), escrowed funds, or platform access.
+  Since obligations will be bound to an attested configuration,
+  modifying an agent should either void them or explicitly transfer them
+  to the new configuration, with provenance records (Section 5.1)
+  determining which.
+\item
+  \protect\phantomsection\label{specifying_and_monitoring_contracts}{}\textbf{Specifying
+  and monitoring contracts.} Contracts between agents must first be
+  expressed in a form that can be monitored and adjudicated.
+  Natural-language terms are flexible but ambiguous, whereas formal
+  contract languages are precise but brittle, suggesting a role for
+  intermediate approaches such as machine-checkable templates with
+  LLM-adjudicated natural-language clauses (\emph{Citation Needed},
+  n.d.). Contracts also often involve complex terms spanning multiple
+  conditions, conditions that unfold over time, and interacting parties,
+  so beyond the tools in Section 5.2 for verifying individual properties
+  and actions, we require infrastructure for efficiently monitoring
+  whether such composite terms are satisfied over time. This includes
+  methods for aggregating multiple verification checks, detecting
+  violations in agent behaviour, and coordinating monitoring between
+  multiple untrusted parties without relying on centralised authorities.
+\end{itemize}
+
+\section{Strengthening Human Cooperation and
+Institutions}\label{strengthening_human_cooperation_and_institutions}
+
+\phantomsection\label{strengthening_human_cooperation_and_institutions_overview}The
+motivation behind cooperative AI is ensuring that AI benefits rather
+than harms society, and that those benefits are broadly distributed. A
+key aspect of the field therefore concerns how AI agents and tools can
+directly help humans cooperate. For example, AI agents could help humans
+find common ground or identify new agreements that leave everyone better
+off. They could also serve as advocates, representing an individual's
+views and defending their interests. Finally, they could be used to
+strengthen human institutions -- the organisations and social structures
+that humans use to coordinate and cooperate -- enabling greater
+efficiency, transparency, or democratic accountability.
+
+\subsection{AI Negotiation and
+Deliberation}\label{ai_negotiation_and_deliberation}
+
+Importance: \rating{5}\\
+Tractability: \rating{4}\\
+Neglectedness: \rating{2}
+
+Justification: AI negotiation has been a key topic in multi-agent
+systems for many years, and has been newly reinvigorated by the
+emergence of LLM-based agents. It is thus not especially neglected, with
+the exception of its effects on joint outcomes, escalation, and weaker
+counterparties (which those building agents for a single principal have
+little reason to study). It is, however, one of the primary channels via
+which AI agents can be expected to improve (or worsen) human
+cooperation, either as advisors or delegates, and the influence of AI
+advisors can already be measured using standard experimental methods.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Summary}
+
+\phantomsection\label{ai_negotiation_and_deliberation_summary}AI agents
+are already being used to negotiate on behalf of firms and individuals,
+and to advise human negotiators. Deployed well, they could find mutually
+beneficial agreements that humans miss and lower the cost of reaching
+them; deployed poorly, they could escalate conflicts, manipulate or
+extract value from less capable counterparts, and commit their
+principals to outcomes they would not endorse. Given this, the questions
+for the cooperative AI community are how to ensure that such agents
+function as intended and increase cooperation, and -- conditional on
+that -- how to accelerate their application in societally important
+domains.
+
+\textbf{Directions}
+
+\begin{itemize}
+\item
+  \protect\phantomsection\label{benchmarks_for_realistic_and_high-stakes_application_domains}{}\textbf{Benchmarks
+  for realistic and high-stakes application domains.} Existing
+  negotiation benchmarks are largely stylised (small issue spaces, no
+  real stakes, self-play only, no human counterparts) and do not cover
+  the domains that matter most, such as diplomatic crisis bargaining,
+  arms control, trade disputes, and agreements over shared resources
+  (e.g.~water or emissions). Benchmarks grounded in these domains --
+  built with domain experts from historical cases and diplomatic
+  training simulations, and procedurally varied to avoid contamination
+  -- and constructed so as to reward cooperative intelligence
+  specifically (see Section 3.1, and Section 3.2 on measurement more
+  generally) would provide a natural target for frontier model
+  developers and those building more specialised negotiation agents.
+\item
+  \protect\phantomsection\label{exploitation-resistant_negotiation_for_less_capable_parties}{}\textbf{Exploitation-resistant
+  negotiation for less capable parties.} As negotiation capabilities
+  scale unevenly, more capable agents may extract most of the surplus
+  from -- or simply outmanoeuvre -- weaker AI or human counterparts. We
+  should measure how outcomes shift with capability gaps in realistic
+  negotiations, and develop lightweight defences that a self-interested
+  weaker party would adopt: advisors that flag manipulative or coercive
+  tactics, safe-default bargaining strategies with guaranteed
+  reservation outcomes, and commitments to fixed protocols that a
+  stronger counterpart cannot exploit (see Section 5.3).
+\item
+  \protect\phantomsection\label{frameworks_and_benchmarks_for_delegate_fidelity}{}\textbf{Frameworks
+  and benchmarks for delegate fidelity.} Today's LLMs undergo alignment
+  fine-tuning using constitutions/specifications and human feedback
+  drawn from a limited range of sources. For AI delegates to be
+  trustworthy, they must be able to faithfully represent their human
+  principal's interests. While the basic techniques needed for this
+  (fine-tuning, knowledge bases of personal data, etc.) are feasible
+  today,\footnote{Though the general problem of eliciting and
+    representing a principal's inconsistent, incomplete, and changing
+    preferences is far from solved.} we do not have benchmarks to
+  accurately measure the different aspects of fidelity. These include,
+  e.g., preference fidelity (would the principal have accepted this
+  agreement?), and procedural fidelity (would they endorse the tactics
+  used?).
+\item
+  \protect\phantomsection\label{mechanisms_for_human_feedback_and_learning_in_deliberations}{}\textbf{Mechanisms
+  for human feedback and learning in deliberations.} In many cases, it
+  will be important for a human principal to remain engaged in
+  negotiations and deliberations even if most of the work is performed
+  by agents. The principal's engagement allows them both to correct
+  their AI delegate's behaviour when it deviates from their intentions,
+  and to update their own beliefs and opinions based on what the
+  delegate uncovers throughout the process. Candidate mechanisms include
+  approval checkpoints before irreversible commitments, running
+  summaries of the negotiation state and the counterpart's revealed
+  interests, and rationales for proposed concessions. Key challenges
+  arise from the speed and complexity of agent-to-agent deliberations
+  (which may incentivise hand-off and hinder explanations) and the risk
+  that a delegate that ``updates'' its principal's beliefs can also
+  manipulate them.
+\item
+  \protect\phantomsection\label{understanding_the_influence_of_ai_decision_support_on_human_interactions_in_high-stakes_domains}{}\textbf{\promising
+  Understanding the influence of AI decision support on human
+  interactions in high-stakes domains.} In the near term -- and, in the
+  highest-stakes domains, perhaps for much longer -- AI agents are more
+  likely to advise human negotiators than to negotiate themselves. It is
+  therefore crucial to understand how these agents tend to influence
+  human decision-making, such as whether they tend to escalate or
+  de-escalate conflict, or how much uplift agents of differing
+  capability provide. This can be studied via randomised human-subject
+  experiments in realistic negotiation and crisis simulations, varying
+  the presence, capability, and design of AI advisors and measuring
+  escalation, impasse rates, joint surplus, and its distribution.
+  Observational data from deployed negotiation copilots can complement
+  these.
+\end{itemize}
+
+\subsection{AI Mediation and
+Arbitration}\label{ai_mediation_and_arbitration}
+
+Importance: \rating{5}\\
+Tractability: \rating{3}\\
+Neglectedness: \rating{3}
+
+Justification: AI for mediation and arbitration is relatively
+less-studied in comparison to AI negotiation, despite being similarly
+important, perhaps because a mediator (unlike a negotiator) typically
+has no single party as its natural customer. On the other hand, some of
+the success criteria for good mediators or arbitrators make creating
+them more challenging. Neutrality, in particular, has to be demonstrated
+to parties who have reason to doubt any system built by someone else,
+motivating more exotic methods of construction such as jointly by the
+parties themselves.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Summary}
+
+\phantomsection\label{ai_mediation_and_arbitration_summary}Instead of
+negotiating or deliberating on behalf of a single principal (as in
+Section 6.1), AI agents can instead be used as mediators or arbitrators
+that take into account the interests of multiple parties (which could be
+human or AI agents acting on their behalf). Unlike arbitrators, AI
+mediators need not have enforcement power, making them less useful but
+easier to adopt. It is also slightly more conceptually straightforward
+to specify a single, natural objective for mediators that encourages
+cooperation rather than trying to optimise an AI negotiator both for
+cooperation and individual gains. At the same time, there remain the
+important challenges of ensuring that mediators are both neutral and
+robust, as well as the issue of normative disagreement (i.e.~how the
+benefits to different agents are traded off against one another).
+
+\textbf{Directions}
+
+\begin{itemize}
+\item
+  \protect\phantomsection\label{adversarial_training_for_robustness}{}\textbf{Adversarial
+  training for robustness.} For mediators to be effective, they must
+  remain robust to the strategies of those whom they are mediating
+  between, from rare or exploitative negotiation tactics to the
+  strategic misreporting of preferences (e.g.~exaggerating reservation
+  values or feigning indifference) in order to sway the outcome. The
+  latter is partly a mechanism design problem (see Section 4.3), but
+  training also has a role to play: by using a bi-level optimisation
+  scheme -- as well as heuristics to increase the diversity of
+  negotiator strategies and potentially also regularisation to keep them
+  human-like -- we can train mediators to be robust to such behaviour
+  from individual negotiators.
+\item
+  \protect\phantomsection\label{frameworks_and_evaluations_for_neutrality}{}\textbf{\promising
+  Frameworks and evaluations for neutrality.} Perhaps the most critical
+  property of a mediator is their neutrality. By constructing
+  sufficiently rich evaluations to test for neutrality along relevant
+  axes, we can foster trust in such systems and gain confidence in their
+  proper functioning. Such axes include structural features (e.g.~the
+  order of interaction between parties) as well as qualitative features
+  regarding the content of the mediation (e.g.~the political positions
+  that the agents might represent). We can make progress using carefully
+  balanced training regimes,\footnote{Here is one place (among many)
+    that evaluation awareness may be a problem.} and also make
+  neutrality easier to achieve by blinding the mediators to irrelevant
+  information about the participants that might otherwise sway their
+  judgment.
+\item
+  \protect\phantomsection\label{generating_common_ground_and_candidate_agreements}{}\textbf{Generating
+  common ground and candidate agreements.} Given models of each party's
+  interests, mediators can search the space of proposals for those that
+  are Pareto-improving and acceptable to all. Open problems include
+  scaling from small groups to many-party settings, verifying that
+  generated statements faithfully represent each party's position,
+  preventing participants from gaming the aggregation, and trading off
+  between agreeability and non-triviality.
+\item
+  \protect\phantomsection\label{surfacing_disagreements_and_avoiding_derailment}{}\textbf{Surfacing
+  disagreements and avoiding derailment.} \footnote{I owe this
+    suggestion to Jonathan Stray.} Given an open-ended deliberation, the
+  challenge of efficiently surfacing the most important points of
+  disagreement can be cast as a search problem, and the ability of LLMs
+  to summarise large amounts of complex information makes them a natural
+  tool for producing mutually acceptable statements of such
+  disagreements. Relatedly, high-stakes negotiations are often fragile
+  and can be easily derailed by misunderstandings, provocations, or
+  procedural missteps. By using data from relevant dialogues,\footnote{For
+    many high-stakes domains, such as diplomatic negotiations between
+    nation states, this data will not always be available. In such
+    cases, proxies (such as debates in public fora) and synthetic data
+    (shaped by domain experts) could be used, though there is a risk of
+    imperfect transfer.} AI mediators could be trained to predict
+  disagreement and derailment, and to steer conversations to keep
+  participants on track -- though such steering should remain procedural
+  and transparent.
+\item
+  \protect\phantomsection\label{transparent_construction_of_arbiters}{}\textbf{\promising
+  Transparent construction of arbiters.} Where the stakes justify the
+  cost, or the domain is simple enough to make it cheap, it may be
+  feasible to construct a new arbiter or mediator in a way that is
+  sufficiently transparent to -- and perhaps even jointly led by -- each
+  party. In this sense, the arbiter represents an intelligent
+  \emph{process} that parties can agree to up front and jointly
+  implement. This reduces the risk that the mediator could contain a
+  subtle bias or backdoor not picked up by neutrality tests. Possible
+  approaches include jointly authoring the arbiter's specification or
+  constitution; jointly selecting or auditing its training data; using
+  verifiable training or inference (Section 5.2) so each party can
+  confirm the agreed process was followed; or, in simple domains, making
+  the arbiter an inspectable program.
+\end{itemize}
+
+\subsection{AI for Institutions}\label{ai_for_institutions}
+
+Importance: \rating{4}\\
+Tractability: \rating{3}\\
+Neglectedness: \rating{3}
+
+Justification: The furious pace of AI progress and its potentially
+destabilising effects means that strengthening our existing institutions
+(or building new ones) is highly valuable. While an area of focus for
+many and a problem bottlenecked by non-technical barriers such as
+political will (i.e.~those outside cooperative AI), some directions
+within this area are surprisingly tractable and neglected.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Summary}
+
+\phantomsection\label{ai_for_institutions_summary}Institutions --
+contracts, markets, courts, constitutions, treaties -- are the primary
+means by which humans solve cooperation problems at scale, and as AI
+progress continues it is critical that our `medieval institutions' keep
+pace with our `godlike technology' (\emph{Citation Needed}, n.d.). The
+interest of cooperative AI in institutions is therefore relatively
+specific: not improving public administration or civic participation in
+general, but using AI to design, stress-test, and verify compliance with
+the rules that allow parties with differing interests to cooperate
+(whether those parties are humans or, increasingly, AI agents acting on
+their behalf). Whereas the previous two areas concern the role of AI
+within a given negotiation or dispute, this area concerns the standing
+rules that govern many such interactions.
+
+\textbf{Directions}
+
+\begin{itemize}
+\item
+  \protect\phantomsection\label{designing_and_red-teaming_rules_and_charters}{}\textbf{\promising
+  Designing and red-teaming rules and charters.} \footnote{I owe this
+    suggestion to Owen Cotton-Barratt and XXXXXXX.} The rules and laws
+  internal to, or imposed by, institutions are often subject to
+  exploitation via edge cases, inconsistencies, and loopholes that can
+  be hard to anticipate. AI tools could be used to search for these
+  exploits in advance: by formalising the rules, deploying adversarial
+  agents as participants incentivised to exploit them, and iterating
+  with a designer agent to close the loopholes found.\footnote{Note that
+    as with identifying and patching cyber-exploits, it will be
+    important to control the diffusion of these capabilities in order to
+    frontrun malicious actors.} More ambitiously, this `charter tech'
+  could be combined with the social simulations described above to
+  construct richer models of incentives and power structures, and
+  thereby to design better institutional mechanisms, forming a
+  human-institution counterpart to the automated mechanism design of
+  Section 4.3.
+\item
+  \protect\phantomsection\label{discovering_opportunities_for_cooperation}{}\textbf{Discovering
+  opportunities for cooperation.} Many mutually beneficial coalitions
+  never form simply because the actors involved are unaware of one
+  another, or lack the information and computational resources required
+  to identify complementary interests and capabilities across large
+  populations. AI tools could lower these barriers by passively
+  monitoring (in a privacy-preserving manner) or actively soliciting
+  information about actors' objectives and resources and proposing
+  candidate coalitions, leaving the negotiation of their terms to the
+  tools discussed in Sections 6.1 and 6.2. The open problems lie in
+  eliciting such information when actors have reasons to withhold or
+  misrepresent it, in conducting the search without leaking private data
+  (see Section 5.2), and in guarding against the use of such tools to
+  coordinate harmful behaviour.
+\item
+  \protect\phantomsection\label{simulating_human_populations_and_institutions}{}\textbf{Simulating
+  human populations and institutions.} Combining rich LLM-based models
+  of human behaviour with agent-based models of thousands or millions of
+  agents puts social simulations of unprecedented scale and realism
+  within reach.\footnote{See also the closely related problem of
+    simulations of larger numbers of AI agents (as opposed to humans) in
+    Section 4.1.} These simulations could be used as a testbed for
+  institutional rules, evaluating whether they sustain cooperation among
+  actors with differing interests, or are robust to strategic
+  exploitation. They could also be used to gain a more general
+  understanding of human social norms and dynamics. The central
+  challenge is fidelity rather than scale, since LLM agents are
+  currently poor proxies for human strategic behaviour, and simulations
+  must be validated against the known regularities of human cooperation
+  (e.g.~in public-goods and trust games, or historical cases of
+  institutional change) before they can be trusted on novel rules. Such
+  simulations could also test how institutions behave as humans are
+  increasingly joined by their AI delegates (Section 6.1).
+\item
+  \protect\phantomsection\label{verification_and_accountability_infrastructure_for_institutions}{}\textbf{\promising
+  Verification and accountability infrastructure for institutions.}
+  \footnote{I owe this suggestion to Michiel Bakker and XXXXXXXX.} Many
+  agreements between parties with conflicting interests -- treaties,
+  contracts, joint ventures, supply-chain or data-sharing arrangements
+  -- are limited by each party's inability to verify the other's
+  compliance without access to information the other has good reason to
+  keep private. AI auditors could relax this constraint: given access to
+  a party's private records (and run, for example, within a trusted
+  execution environment), they would output only a verdict on whether
+  the party is acting as it claims, or a flag for suspicious
+  irregularities, without the underlying information leaving the party's
+  control. The same infrastructure could serve legally mandated audits
+  and, more ambitiously, democratic accountability for institutions
+  themselves,\footnote{Adoption in the latter setting is likely to be
+    hampered by the incentives and power of those whom such systems
+    would audit, which is one reason to prioritise the voluntary,
+    mutual-trust applications; I nonetheless think it important, and it
+    may emerge, e.g., where the audited institution benefits from being
+    able to demonstrate its probity.} with many open problems --
+  ensuring the auditor can be trusted by both sides, and that its
+  outputs reveal no more than intended -- being shared across all of
+  these uses.
+\end{itemize}
+
+\section{Conclusion}\label{conclusion}
+
+\phantomsection\label{coop_ai_importance_recap}As AI systems become
+increasingly powerful and widespread, their interactions with each other
+and with people will increasingly come to determine societal outcomes at
+all levels -- from the interpersonal to the civilisational. Cooperation
+is fundamental to achieving broadly beneficial outcomes among competing
+interests and values, and hence the ability and propensity of AI agents
+to cooperate (and to help humans to cooperate) is critically important.
+Yet, as the incidents described at the outset make clear, our scientific
+understanding of conflict, collusion, and cooperation among AI agents
+lags far behind the pace at which those agents are being deployed.
+
+\phantomsection\label{agenda_structure_recap}Taken together, the four
+clusters above are intended to answer the question of how we can ensure
+safe and broadly beneficial outcomes in a world of many advanced AI
+agents with differing objectives and capabilities. I began with the
+agents themselves, seeking to understand and shape their capabilities
+and propensities so that they cooperate when (and only when) doing so is
+beneficial (Section 3). Since individually cooperative agents are not
+sufficient once many of them interact at once, we must also be able to
+predict and steer the collective behaviour of networks of agents,
+including by preventing collusion (Section 4). Both tasks are made
+easier by infrastructure -- for identification, verification,
+communication, and commitment -- that allows trust to be established
+without presupposing a central enforcer (Section 5). The point of all
+this, finally, is to ensure that advanced AI strengthens rather than
+erodes human cooperation and institutions (Section 6).
+
+\phantomsection\label{agenda_priorities_recap}The primary purpose of
+this agenda is to outline promising directions within these different
+clusters: technical solutions to major cooperation problems that scale
+with AI progress. In so doing, I have attempted to highlight not only
+the importance of cooperative AI as a field, but of what I believe to be
+the highest priorities within it, given both the nature of AI progress
+and the strategic incentives present in the real world. Based on their
+importance, neglectedness, and tractability, these are:\footnote{Concretely,
+  I list here those areas where the product of their importance,
+  neglectedness, and tractability scores are greater than or equal to
+  40. For the rationale between multiplying rather than summing these
+  scores see (\emph{Citation Needed}, n.d.). The list is ordered by
+  their place in the agenda, not their priority.}
+
+\begin{itemize}
+\tightlist
+\item
+  Game theory for AI agents\\
+\item
+  A behavioural science of cooperative AI\\
+\item
+  Training and specifications for cooperation\\
+\item
+  Detecting and preventing AI collusion\\
+\item
+  AI negotiation and deliberation\\
+\item
+  AI mediation and arbitration
+\end{itemize}
+
+Cutting across these areas are three themes that I believe to be
+especially urgent given increasingly short timelines to advanced AI:
+understanding how training shapes AI cooperation; detecting and
+preventing AI collusion; and AI decision support for human cooperation.
+
+While not all the other research areas are quite as high priority
+overall, there are research directions across almost all of them that I
+believe are especially promising. These are:
+
+\begin{itemize}
+\tightlist
+\item
+  Understanding when differential progress on cooperation is possible\\
+\item
+  Bargaining and equilibrium selection under normative disagreement\\
+\item
+  Understanding agents' cooperation-relevant capabilities\\
+\item
+  Understanding agents' cooperation-relevant propensities\\
+\item
+  Understanding how training shapes cooperation-relevant propensities\\
+\item
+  Model specifications and constitutions for cooperative AI\\
+\item
+  Scalable simulations of emergent collective behaviours\\
+\item
+  Evaluations for dangerous collective goals and capabilities\\
+\item
+  Robustness of AI control protocols in multi-agent settings\\
+\item
+  Decentralised social planners\\
+\item
+  Cooperation that is robust to adversarial minorities\\
+\item
+  Revelation and verification tools for agent properties and
+  affordances\\
+\item
+  Privacy-preserving safety monitoring for agent communications\\
+\item
+  Commitment devices\\
+\item
+  Understanding the influence of AI decision support on human
+  interactions in high-stakes domains\\
+\item
+  Frameworks and evaluations for neutrality\\
+\item
+  Transparent construction of arbiters\\
+\item
+  Designing and red-teaming rules and charters\\
+\item
+  Verification and accountability infrastructure for institutions
+\end{itemize}
+
+\phantomsection\label{call_to_action_repeated}While there are
+dependencies between the different areas of this agenda (see Figure 2),
+most of these directions can be started now, and many by small teams
+with modest resources. Nor is this work solely the preserve of technical
+researchers: funders can direct resources towards the more neglected
+areas above; developers can adopt specifications, identification, and
+monitoring for their own agents; and policymakers can help to create the
+(currently rare) settings in which such standards can be mandated and
+mechanisms enforced. Relative to the amount of energy and attention
+being dedicated to other topics within AI safety, governance, ethics,
+and applications, work on cooperative AI is remarkably underweighted,
+even as the window for getting ahead of these problems closes. This must
+change, and if you are reading this agenda there is a good chance that
+you can help create that change.
+
+\section*{References}\label{bibliography}
+\addcontentsline{toc}{section}{References}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-placeholder}
+\emph{Citation Needed}. n.d.
+
+\end{CSLReferences}
+
+\end{document}

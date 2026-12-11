@@ -1,0 +1,16 @@
+\usepackage{amssymb}
+\usepackage{pgffor}
+\usepackage{newunicodechar}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric}
+
+\newcommand{\starsymbol}{\tikz[baseline=-0.5ex]\node[star, star points=5, star point ratio=2.25,
+  fill, inner sep=0.11em]{};}
+
+\newcommand{\promising}{\starsymbol\,}
+
+\newunicodechar{★}{\starsymbol}
+
+\newcommand{\rating}[1]{\foreach \i in {1,...,5}{\ifnum\i>#1\relax$\square$\else$\blacksquare$\fi\,}}
+
+\newcommand{\notelink}[2]{\hyperref[#1]{#2}}

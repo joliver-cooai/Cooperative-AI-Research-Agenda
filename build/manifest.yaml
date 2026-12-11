@@ -1,0 +1,61 @@
+metadata:
+  title: "Cooperative AI: A Research Agenda"
+  author: "Lewis Hammond"
+  abstract: "..."
+  reference-section-title: "References"
+
+ignore_types: [figure, area_link]
+
+templates:
+  area: |
+    {heading}
+
+    Importance: {importance|rating}  
+    Tractability: {tractability|rating}  
+    Neglectedness: {neglectedness|rating}
+
+    Justification: {justification}
+
+    ***
+
+    **Summary**
+
+    {body}
+
+    **Directions**
+
+    {children}
+  direction: |
+    * {anchor}**{promising|star}{title}.** {body}
+
+structure:
+  - executive_summary
+  - introduction
+  - key_considerations
+  - each: research_priority
+    order:
+      - understanding_and_building_cooperative_agents
+      - monitoring_and_controlling_networks_of_agents
+      - tools_and_infrastructure_for_trusted_ai_interactions
+      - strengthening_human_cooperation_and_institutions
+    children:
+      - each: area
+        parent: research_priority
+        order:
+          - game_theory_for_ai_agents
+          - a_behavioural_science_of_cooperative_ai
+          - training_and_specifications_for_cooperation
+          - understanding_and_predicting_emergent_collective_behaviours
+          - detecting_and_preventing_ai_collusion
+          - mechanism_and_information_design_for_ai_agents
+          - securing_networks_of_agents
+          - identification_and_reputation_systems
+          - tools_for_secure_communication_and_transparency
+          - contracts_and_commitment_devices
+          - ai_negotiation_and_deliberation
+          - ai_mediation_and_arbitration
+          - ai_for_institutions
+        children:
+          - each: direction
+            parent: area
+  - conclusion
