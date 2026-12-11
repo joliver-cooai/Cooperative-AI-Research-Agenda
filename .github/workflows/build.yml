@@ -57,7 +57,7 @@ jobs:
               - source: "@quartz-community/citations"
                 enabled: true
                 options:
-                  bibliographyFile: ${{ github.workspace }}/content/references.bib
+                  bibliographyFile: ../../Cooperative-AI-Research-Agenda/Cooperative-AI-Research-Agenda/content/references.bib
                   linkCitations: true
 
       - name: Add PDF to the site and upload
