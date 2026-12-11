@@ -1,0 +1,10 @@
+extends: default
+configuration:
+  pageTitle: "Cooperative AI: A Research Agenda"
+  baseUrl: joliver-cooai.github.io/Cooperative-AI-Research-Agenda
+plugins:
+  - source: "@quartz-community/citations"
+    enabled: true
+    options:
+      bibliographyFile: ../content/references.bib
+      linkCitations: true
