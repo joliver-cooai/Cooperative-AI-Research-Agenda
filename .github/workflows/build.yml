@@ -52,7 +52,13 @@ jobs:
           directory: content
           config: website/quartz.config.yaml
           upload-pages-artifact: false
-          node-version: "22"
+          configuration: |
+            plugins:
+              - source: "@quartz-community/citations"
+                enabled: true
+                options:
+                  bibliographyFile: ${{ github.workspace }}/content/references.bib
+                  linkCitations: true
 
       - name: Add PDF to the site and upload
         run: |
