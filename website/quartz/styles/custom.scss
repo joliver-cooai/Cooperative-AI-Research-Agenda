@@ -1,0 +1,58 @@
+// Site customisations. The GitHub Action copies this file over Quartz's own
+// (it looks next to quartz.config.yaml). Locally, quartz-test/quartz/styles/custom.scss
+// is a symlink to this file.
+
+// Footer: hide the Quartz credit and the default Quartz links
+footer > p:first-child,
+footer > ul {
+  display: none;
+}
+
+// "Download PDF" link from the footer message, pinned to the corner of the viewport
+footer .pdf-download {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  background-color: var(--secondary);
+  color: var(--light) !important;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+
+  &:hover {
+    background-color: var(--tertiary);
+  }
+}
+
+// Transclusions: no title bar (it shows the file name, not the note's title)
+.transclude > .embed-title {
+  display: none;
+}
+
+// Cards with text (site-extras `body-cards` view)
+.bases-card .bases-card-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.bases-card .bases-card-text {
+  margin-top: 0.75rem;
+
+  // each card's own footnotes, kept small
+  section[data-footnotes] {
+    font-size: 0.85em;
+  }
+}
+
+// Transcluded overview notes (e.g. the contents list on the home page): no "Link to original"
+.transclude[data-type="overview"] > .transclude-src {
+  display: none;
+}
+
+// List views (e.g. the research priorities in the contents): no "Showing N of N entries"
+.bases-view[data-view-type="list"] .bases-view-meta {
+  display: none;
+}

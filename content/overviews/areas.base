@@ -1,0 +1,28 @@
+# All areas.
+filters:
+  and:
+    - type == "area"
+formulas:
+  priority: research_priority.asFile().properties.title
+views:
+  - type: body-cards
+    name: By research priority
+    groupBy:
+      property: formula.priority
+      direction: ASC
+    order:
+      - importance
+      - tractability
+      - neglectedness
+      - justification
+  - type: table
+    name: Table
+    order:
+      - title
+      - research_priority
+      - importance
+      - tractability
+      - neglectedness
+    sort:
+      - property: importance
+        direction: DESC

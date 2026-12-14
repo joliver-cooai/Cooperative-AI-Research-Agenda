@@ -1,0 +1,13 @@
+# Shown on each research priority page (site-extras pageBases); `this` is that page.
+filters:
+  and:
+    - type == "area"
+    - research_priority.asFile().name == this.file.name
+views:
+  - type: body-cards
+    name: Areas
+    order:
+      - importance
+      - tractability
+      - neglectedness
+      - justification

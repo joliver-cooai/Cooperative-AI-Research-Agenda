@@ -1,0 +1,16 @@
+# All research priorities, as cards with their overview text.
+filters:
+  and:
+    - type == "research_priority"
+formulas:
+  link: file.asLink(title)
+views:
+  - type: body-cards
+    name: Research priorities
+  - type: list
+    name: Contents
+    order:
+      - formula.link
+    sort:
+      - property: title
+        direction: ASC

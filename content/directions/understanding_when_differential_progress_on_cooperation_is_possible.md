@@ -1,7 +1,7 @@
 ---
 type: direction
 title: "Understanding when differential progress on cooperation is possible"
-area: "[[research_agenda/areas/game_theory_for_ai_agents]]"
+area: "[[game_theory_for_ai_agents]]"
 promising: true
 ---
 What kinds of (individual) capabilities[^propensities_vs_capabilities] tend to promote cooperation across the most important settings without also enabling agents to, e.g., exploit or coerce one another? In what settings should we expect such capabilities to exist?[^dual_use_settings] While this might seem overly ambitious, there are plausible candidates, such as the ability to *verify* others' claims (which increases trust without enabling coercion) or opt-in mediation devices (which bind only those who consent). A research programme on this topic could: i) formalise "differentially cooperative"; ii) classify the capabilities and settings discussed in this agenda against that criterion; and (iii) derive general principles for identifying other such capabilities and settings.

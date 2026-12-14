@@ -1,7 +1,7 @@
 ---
 type: area
 title: "Training and Specifications for Cooperation"
-research_priority: "[[research_agenda/research_priorities/understanding_and_building_cooperative_agents]]"
+research_priority: "[[understanding_and_building_cooperative_agents]]"
 importance: 4
 tractability: 3
 neglectedness: 4

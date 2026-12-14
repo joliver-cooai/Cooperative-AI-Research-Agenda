@@ -18,6 +18,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
         with:
@@ -29,6 +30,8 @@ jobs:
       - run: pip install pyyaml
 
       - uses: pandoc/actions/setup@v1
+        with:
+          version: "3.14"
 
       - uses: wtfjoke/setup-tectonic@v3
 
@@ -59,6 +62,10 @@ jobs:
                 options:
                   bibliographyFile: ../../Cooperative-AI-Research-Agenda/Cooperative-AI-Research-Agenda/content/references.bib
                   linkCitations: true
+              # local plugin: same entry as in the config (matched by its last path segment),
+              # with the path from the action's Quartz checkout to this repository
+              - source: ../../Cooperative-AI-Research-Agenda/Cooperative-AI-Research-Agenda/website/plugins/site-extras
+                enabled: true
 
       - name: Add PDF to the site and upload
         run: |

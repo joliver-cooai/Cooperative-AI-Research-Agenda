@@ -18,23 +18,23 @@ Work on cooperative AI includes both mitigating risks [@placeholder] – from av
 Cooperative AI as a field is therefore distinct from, but complementary to, other research areas in AI safety, governance, ethics, and applications:
 * Most work in AI **safety** focuses on individual AI systems: improving their robustness, interpretability, and alignment with the values and preferences of a _single_ human principal [@placeholder]. Cooperative AI, on the other hand, focuses on _multi_-agent (and often multi-_principal_) settings where the alignment and safety of individual agents is insufficient for achieving broadly beneficial outcomes. ^relation-to-ai-safety
 * Unlike AI **governance**, the field of cooperative AI is primarily about technical solutions to cooperation problems, though clearly: a) some work in AI governance is technical [@placeholder]; and b) some governance interventions are useful from the perspective of cooperative AI [@placeholder]. ^relation-to-ai-governance
-* In AI **ethics**, a recurring theme is the problem of designing AI systems so as to achieve fair and equitable outcomes for diverse individuals and groups. In cooperative AI, however, the emphasis is on the ability of AI agents to achieve or facilitate such outcomes _themselves_, via their interactions with other agents and with humans. ^relation-to-ai-ethics 
+* In AI **ethics**, a recurring theme is the problem of designing AI systems so as to achieve fair and equitable outcomes for diverse individuals and groups. In cooperative AI, however, the emphasis is on the ability of AI agents to achieve or facilitate such outcomes _themselves_, via their interactions with other agents and with humans. ^relation-to-ai-ethics
 * Finally, while cooperative AI overlaps with emerging efforts on **applications** of AI to 'coordination tech' [@placeholder], it also studies the downside risks posed by interactions between AI agents. As these interactions increasingly take place on behalf of different actors with different goals, these two currently distinct research areas will converge. ^relation-to-ai-applications
     
 Cooperative AI also draws heavily on other long-established research areas such as multi-agent systems, algorithmic game theory, and complex systems, as well as ideas from other disciplines ranging from economics and politics to psychology and sociology. Unlike these existing areas, however, the focus of cooperative AI is on broadly beneficial outcomes (as opposed to, e.g., efficiency or computational parsimony) and on the power of advanced AI to achieve such outcomes.
 
-![[content/figures/other_fields]]
+![[other_fields]]
 
 # This Agenda  
 In this agenda, I provide an opinionated overview of key considerations and research priorities for the field of cooperative AI. I begin in Section 2 with a summary of assumptions and observations that underlie the agenda. The different research areas are then organised under four key clusters. ^agenda-structure
-* First (in Section 3), there is the problem of understanding and improving the cooperative intelligence of *individual* agents – their ability to induce and perpetuate cooperation. ^agenda-structure-1  
+* First (in Section 3), there is the problem of understanding and improving the cooperative intelligence of *individual* agents – their ability to induce and perpetuate cooperation. ^agenda-structure-1
 * Second (in Section 4), we can study the properties of *groups* of agents, in order to monitor or control their collective behaviour. ^agenda-structure-2
-* Third (in Section 5), there are the tools and infrastructure that are distinct from AI agents, yet can be used to enable cooperation.^agenda-structure-3
+* Third (in Section 5), there are the tools and infrastructure that are distinct from AI agents, yet can be used to enable cooperation. ^agenda-structure-3
 * Fourth and finally (in Section 6), I consider how AI agents and tools might directly help humans to cooperate and strengthen our institutions. ^agenda-structure-4
 
 Note that this separation is not intended to preclude work that overlaps clusters, e.g. the co-design of communication protocols and monitoring tools, or agents' capabilities within specific domains that are most critical for promoting human cooperation.
 
-![[content/figures/fig_area_links]]
+![[fig_area_links]]
  
 As noted above, cooperative AI is an emerging field and this agenda represents the views of its author, not the field. I have deliberately sacrificed completeness for concision and concreteness in the hope that this document can be more readily digested and made use of, as well as more easily updated as progress in the field continues. Within each of the four clusters, each research area lists a small handful of concrete directions and proposals for research that could be undertaken now in order to advance the frontier of cooperative AI.[^credit] I also argue for the overall priority of each research area according to the importance, neglectedness, and tractability criteria discussed in Section 2.3, and highlight (with a ★) a small number of concrete directions that I believe are especially high priorities. These priority areas and directions are summarised in Section 7. While primarily intended for a technical audience, the agenda is also designed to be accessible to those without a technical background. ^context-and-caveats
 

@@ -1,0 +1,24 @@
+# All directions.
+filters:
+  and:
+    - type == "direction"
+formulas:
+  group: area.asFile().properties.research_priority.asFile().properties.title + " / " + area.asFile().properties.title
+views:
+  - type: body-cards
+    name: By research priority and area
+    groupBy:
+      property: formula.group
+      direction: ASC
+    order:
+      - promising
+  - type: body-cards
+    name: Promising
+    filters:
+      and:
+        - promising == true
+    groupBy:
+      property: formula.group
+      direction: ASC
+    order:
+      - area

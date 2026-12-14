@@ -1,7 +1,7 @@
 ---
 type: area
 title: "AI Mediation and Arbitration"
-research_priority: "[[research_agenda/research_priorities/strengthening_human_cooperation_and_institutions]]"
+research_priority: "[[strengthening_human_cooperation_and_institutions]]"
 importance: 5
 tractability: 3
 neglectedness: 3

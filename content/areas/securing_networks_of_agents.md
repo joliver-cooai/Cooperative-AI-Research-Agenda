@@ -1,7 +1,7 @@
 ---
 type: area
 title: "Securing Networks of Agents"
-research_priority: "[[research_agenda/research_priorities/monitoring_and_controlling_networks_of_agents]]"
+research_priority: "[[monitoring_and_controlling_networks_of_agents]]"
 importance: 4
 tractability: 3
 neglectedness: 2

@@ -1,2 +1,6 @@
 pdf/out/
 quartz-test/
+.DS_Store
+CLAUDE.md
+# Quartz plugin lockfile: only pins the local site-extras plugin, by an absolute local path
+website/quartz.lock.json

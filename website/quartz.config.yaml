@@ -8,3 +8,43 @@ plugins:
     options:
       bibliographyFile: ../content/references.bib
       linkCitations: true
+  # Unwanted defaults
+  - source: "@quartz-community/graph"
+    enabled: false
+  - source: "@quartz-community/explorer"
+    enabled: false
+  # Footer: the PDF link lives in the message; custom.scss pins it on screen and hides the
+  # Quartz credit and links (`links: {}` does not remove them under `extends: default`).
+  # The URL is absolute because the site is served from a subpath; update it with baseUrl.
+  - source: "@quartz-community/footer"
+    enabled: true
+    options:
+      message: '<a class="pdf-download" href="https://joliver-cooai.github.io/Cooperative-AI-Research-Agenda/downloads/cooperative_ai_research_agenda.pdf">Download PDF</a>'
+  # Show note metadata (ratings, parent links, promising) on every page
+  - source: "@quartz-community/note-properties"
+    enabled: true
+    options:
+      includeAll: true
+      excludedProperties:
+        - title
+        - type
+        - site_only
+  # Local plugin (website/plugins/site-extras). The path is relative to the Quartz checkout
+  # Quartz runs from (quartz-test/ locally); CI overrides it in .github/workflows/build.yml.
+  - source: ../website/plugins/site-extras
+    enabled: true
+    layout:
+      position: left
+      priority: 40
+    options:
+      linkTitles: true
+      navNote: contents
+      pageBases:
+        research_priority:
+          - research_priority_page.base
+        area:
+          - area_page.base#Directions
+          - area_page.base#Helped by
+          - area_page.base#Helps with
+      transcludeDataFields:
+        - type

@@ -1,7 +1,7 @@
 ---
 type: area
 title: "Detecting and Preventing AI Collusion"
-research_priority: "[[research_agenda/research_priorities/monitoring_and_controlling_networks_of_agents]]"
+research_priority: "[[monitoring_and_controlling_networks_of_agents]]"
 importance: 5
 tractability: 4
 neglectedness: 2

@@ -19,8 +19,8 @@ Cutting across these areas are three themes that I believe to be especially urge
 While not all the other research areas are quite as high priority overall, there are research directions across almost all of them that I believe are especially promising. These are: 
 * Understanding when differential progress on cooperation is possible  
 * Bargaining and equilibrium selection under normative disagreement  
-* Understanding agents’ cooperation-relevant capabilities  
-* Understanding agents’ cooperation-relevant propensities  
+* Understanding agents' cooperation-relevant capabilities  
+* Understanding agents' cooperation-relevant propensities  
 * Understanding how training shapes cooperation-relevant propensities  
 * Model specifications and constitutions for cooperative AI  
 * Scalable simulations of emergent collective behaviours  

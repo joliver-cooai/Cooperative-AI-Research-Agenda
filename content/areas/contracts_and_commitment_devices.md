@@ -1,7 +1,7 @@
 ---
 type: area
 title: "Contracts and Commitment Devices"
-research_priority: "[[research_agenda/research_priorities/tools_and_infrastructure_for_trusted_ai_interactions]]"
+research_priority: "[[tools_and_infrastructure_for_trusted_ai_interactions]]"
 importance: 3
 tractability: 3
 neglectedness: 4

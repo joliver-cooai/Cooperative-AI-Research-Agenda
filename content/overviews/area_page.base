@@ -1,0 +1,30 @@
+# Shown on each area page (site-extras pageBases); `this` is that page.
+formulas:
+  explanation: file.asLink("Why?")
+views:
+  - type: body-cards
+    name: Directions
+    filters:
+      and:
+        - type == "direction"
+        - area.asFile().name == this.file.name
+    order:
+      - promising
+  - type: table
+    name: Helped by
+    filters:
+      and:
+        - type == "area_link"
+        - beneficiary.asFile().name == this.file.name
+    order:
+      - benefactor
+      - formula.explanation
+  - type: table
+    name: Helps with
+    filters:
+      and:
+        - type == "area_link"
+        - benefactor.asFile().name == this.file.name
+    order:
+      - beneficiary
+      - formula.explanation

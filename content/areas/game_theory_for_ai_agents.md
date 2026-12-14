@@ -1,7 +1,7 @@
 ---
 type: area
 title: "Game Theory for AI Agents"
-research_priority: "[[research_agenda/research_priorities/understanding_and_building_cooperative_agents]]"
+research_priority: "[[understanding_and_building_cooperative_agents]]"
 importance: 4
 tractability: 3
 neglectedness: 4
