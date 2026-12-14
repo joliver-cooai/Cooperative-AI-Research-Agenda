@@ -181,3 +181,72 @@ Anything site-specific (Bases, canvases, Mermaid, custom components) must degrad
 3. **Frontend layer**: `website/`: config, `custom.scss`, and the `site-extras` plugin. No assumptions about the agenda's content, only it’s metadata schema.
 
 Website features must not require site-only constructs (base embeds etc.) in content notes.
+
+### Frontend Layer
+#### quartz.config.yaml
+[website/quartz.config.yaml](https://github.com/joliver-cooai/Cooperative-AI-Research-Agenda/blob/main/website/quartz.config.yaml)
+The config `extends: default` with the following changes:
+- graph and explorer off;
+- footer `message` holds the "Download PDF" link (absolute URL, update with `baseUrl`);
+- `note-properties` shows all frontmatter except `title`, `type`, `site_only`;
+- includes the citations plugin;
+- includes the custom `site-extras` plugin;
+
+#### custom.scss
+[website/quartz/styles/custom.scss](https://github.com/joliver-cooai/Cooperative-AI-Research-Agenda/blob/main/website/quartz/styles/custom.scss)
+Custom css for the site.
+- Hides the footer's Quartz credit and links (`links: {}` does not remove them under `extends` in `quartz.config.yaml`);
+- Pins the PDF link to the viewport corner;
+- Hides transclusion title bars (`.transclude > .embed-title`, which show the file name);
+- Styles `body-cards`;
+
+#### site-extras
+[website/plugins/site-extras](https://github.com/joliver-cooai/Cooperative-AI-Research-Agenda/tree/main/website/plugins/site-extras)
+Custom plugin for various features specific to our needs. It currently implements (see [website/plugins/site-extras/dist/index.js](https://github.com/joliver-cooai/Cooperative-AI-Research-Agenda/blob/main/website/plugins/site-extras/dist/index.js) for more details):
+- `linkTitles`: bare wikilinks (`[[note]]`, no alias) are displayed with the target's `title`: in frontmatter (properties panel, Bases views; rewritten in memory) and in page text (as the PDF does).
+- `navNote: contents`: the `SiteNav` component (plugin's `layout`: left sidebar) shows that note on every page; it is transcluded by Quartz in a `before` step and moved out of the article in `after` (via `tree.data.siteNav`), so it can hold embeds/bases. Current page link gets `.active`. Replaces the explorer (whose filter/map options need `quartz.ts`, ignored by the action).
+- `pageBases: {<type>: ["x.base" | "x.base#View"]}`: appends those bases to every page of that type, with `this` = the page. A single view gets its name as an `h2`; views that match nothing are removed. This is how per-priority and per-area listings work without per-entity files.
+- `body-cards` Bases view type: the built-in cards plus a linked title heading and the note's rendered text (copied from its `htmlAst`, links rebased, ids prefixed per card). Leave `title` out of `order`.
+- `collateNotes`: on the finished page (own text + transclusions + bases), all footnote sections and `csl-bib-body` reference lists are merged into one footnotes section and one references list at the end; footnotes renumbered in reading order, duplicates (same label / citation key, e.g. a card shown in two views) merged, links repointed. Works by the id suffixes `user-content-fn-<label>` and `bib-<key>` (Quartz and the plugin prefix ids of copied content), so it depends on labels and keys being globally unique.
+- `transcludeDataFields: [type]`: transclusions get `data-type="<type>"` for CSS (`.transclude[data-type="figure"]`).
+
+### Site-only layer
+These are the notes that are written for the website only and should not be treated as ground truth for the agenda itself. 
+#### Overviews
+Notes for merging the research priorities, areas and directions into single pages. Overview notes have `type: overview` (CSS hides "Link to original" when they're transcluded).
+- `research_priorities.base`,
+- `areas.base` (cards grouped by priority + sortable table),
+- `directions.base` (grouped by "priority / area" via a formula + promising-only view),
+- `research_priority_page.base` and `area_page.base` (attached by `pageBases`; filter with `<field>.asFile().name == this.file.name`), and `all_*_summary.md` pages embedding the first three;
+- `contents.md` (the site navigation: sidebar via `navNote`, transcluded into `index.md`;
+- research priorities listed by the `Contents` view of `research_priorities.base`).
+
+#### Important things to note about Bases (last check 2026-12-14 on bases-page 1.5.6)
+- `x.asFile().properties.y` works, also chained;
+- `link == this.file` and `x.asFile() == this.file` do NOT match, compare `.name` instead;
+- `file.hasLink(this.file)` matches links anywhere in a note;
+- one `groupBy` level only, groups sort alphabetically (not manifest order) and have no `id`;
+- no backlinks/reverse lookup (a parent card can't list its children);
+- table headers are client-side sortable;
+- embedding a single view hides its tab/name.
+
+## TODOs
+- [x] A basic layout that matches the desiderata (simple text-first site, cards per area/direction).
+* [ ] Aggregate / overview pages.
+  * [x] Bases + `site-extras`
+  * [x] Footnotes and references are collated per page.
+  * [ ] Child-title lists inside parent cards;
+  * [ ] What should determine the order of pages?
+* [x] Remove unwanted Quartz features (Graph, explorer, Quartz footer branding)
+* [x] Fix the references section at the bottom of pages; ideally each page lists its external references in a footer, including ones from transcluded content.
+* [ ] Specialised styling for figure notes, and hover previews of figure + caption.
+* [ ] Create the `area_link` notes.
+* [ ] Replace plain-text cross-references with wikilinks.
+* [ ] Decide on display conventions for references to different note types (title + link, linked title, custom text).
+* [ ] Replace the static area-dependency image with something generated from content (JSON Canvas or similar) once `area_link` notes exist.
+* [ ] Possibly generate parts of the Conclusion (e.g. list of promising directions) dynamically.
+* [ ] Change the URL / hosting (custom domain or elsewhere). (If the site moves, update `baseUrl` in `website/quartz.config.yaml`.)
+- Small things:
+  - [ ] Hide label, width, and modified in metadata.
+  - [ ] References footer needs title and styling.
+  - [ ] Check over the contents system (doesn’t seem right to me).
