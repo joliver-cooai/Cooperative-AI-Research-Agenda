@@ -3,10 +3,10 @@ filters:
   and:
     - type == "direction"
 formulas:
-  group: area.asFile().properties.research_priority.asFile().properties.title + " / " + area.asFile().properties.title
+  group: area.asFile().properties.research_cluster.asFile().properties.title + " / " + area.asFile().properties.title
 views:
   - type: body-cards
-    name: By research priority and area
+    name: By research cluster and area
     groupBy:
       property: formula.group
       direction: ASC

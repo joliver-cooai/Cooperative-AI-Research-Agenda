@@ -52,7 +52,16 @@ footer .pdf-download {
   display: none;
 }
 
-// List views (e.g. the research priorities in the contents): no "Showing N of N entries"
+// Transcluded standard sections (e.g. the executive summary): no left-hand bar,
+// no indent, and no "Link to original". 
+.transclude[data-type="standard_section"] {
+  border-left: none;
+  padding-left: 0;
+}
+.transclude[data-type="standard_section"] > .transclude-src {
+    display: none; }
+
+// List views (e.g. the research clusters in the contents): no "Showing N of N entries"
 .bases-view[data-view-type="list"] .bases-view-meta {
   display: none;
 }

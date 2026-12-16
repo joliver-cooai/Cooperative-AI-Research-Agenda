@@ -32,7 +32,7 @@ structure:
   - executive_summary
   - introduction
   - key_considerations
-  - each: research_priority
+  - each: research_cluster
     order:
       - understanding_and_building_cooperative_agents
       - monitoring_and_controlling_networks_of_agents
@@ -40,7 +40,7 @@ structure:
       - strengthening_human_cooperation_and_institutions
     children:
       - each: area
-        parent: research_priority
+        parent: research_cluster
         order:
           - game_theory_for_ai_agents
           - a_behavioural_science_of_cooperative_ai

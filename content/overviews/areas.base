@@ -3,12 +3,12 @@ filters:
   and:
     - type == "area"
 formulas:
-  priority: research_priority.asFile().properties.title
+  cluster: research_cluster.asFile().properties.title
 views:
   - type: body-cards
-    name: By research priority
+    name: By research cluster
     groupBy:
-      property: formula.priority
+      property: formula.cluster
       direction: ASC
     order:
       - importance
@@ -19,7 +19,7 @@ views:
     name: Table
     order:
       - title
-      - research_priority
+      - research_cluster
       - importance
       - tractability
       - neglectedness

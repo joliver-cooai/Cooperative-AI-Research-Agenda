@@ -40,8 +40,8 @@ plugins:
       linkTitles: true
       navNote: contents
       pageBases:
-        research_priority:
-          - research_priority_page.base
+        research_cluster:
+          - research_cluster_page.base
         area:
           - area_page.base#Directions
           - area_page.base#Helped by

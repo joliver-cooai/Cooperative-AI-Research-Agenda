@@ -1,7 +1,7 @@
 ---
 type: area
 title: "AI for Institutions"
-research_priority: "[[strengthening_human_cooperation_and_institutions]]"
+research_cluster: "[[strengthening_human_cooperation_and_institutions]]"
 importance: 4
 tractability: 3
 neglectedness: 3

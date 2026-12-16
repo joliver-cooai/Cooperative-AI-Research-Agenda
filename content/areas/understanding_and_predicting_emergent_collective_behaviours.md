@@ -1,7 +1,7 @@
 ---
 type: area
 title: "Understanding and Predicting Emergent Collective Behaviours"
-research_priority: "[[monitoring_and_controlling_networks_of_agents]]"
+research_cluster: "[[monitoring_and_controlling_networks_of_agents]]"
 importance: 4
 tractability: 3
 neglectedness: 3

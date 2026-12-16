@@ -1,7 +1,7 @@
 ---
 type: area
 title: "A Behavioural Science of Cooperative AI"
-research_priority: "[[understanding_and_building_cooperative_agents]]"
+research_cluster: "[[understanding_and_building_cooperative_agents]]"
 importance: 5
 tractability: 4
 neglectedness: 3

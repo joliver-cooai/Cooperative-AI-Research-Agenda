@@ -1,7 +1,7 @@
 ---
 type: area
 title: "AI Negotiation and Deliberation"
-research_priority: "[[strengthening_human_cooperation_and_institutions]]"
+research_cluster: "[[strengthening_human_cooperation_and_institutions]]"
 importance: 5
 tractability: 4
 neglectedness: 2

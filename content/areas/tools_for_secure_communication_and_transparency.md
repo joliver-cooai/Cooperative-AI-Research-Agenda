@@ -1,7 +1,7 @@
 ---
 type: area
 title: "Tools for Secure Communication and Transparency"
-research_priority: "[[tools_and_infrastructure_for_trusted_ai_interactions]]"
+research_cluster: "[[tools_and_infrastructure_for_trusted_ai_interactions]]"
 importance: 3
 tractability: 3
 neglectedness: 3

@@ -1,7 +1,7 @@
 ---
 type: area
 title: "Mechanism and Information Design for AI Agents"
-research_priority: "[[monitoring_and_controlling_networks_of_agents]]"
+research_cluster: "[[monitoring_and_controlling_networks_of_agents]]"
 importance: 3
 tractability: 2
 neglectedness: 3

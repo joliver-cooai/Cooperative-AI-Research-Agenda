@@ -9,7 +9,7 @@ The Cooperative AI Foundation (CAIF) is publishing "Cooperative AI: A Research A
 The site deploys to GitHub Pages at `joliver-cooai.github.io/Cooperative-AI-Research-Agenda/`.
 
 ### Structure of the agenda
-Standard sections (Executive Summary, Introduction, Key Considerations, Conclusion) plus a three-level hierarchy: **Research priority** → **Area** → **Direction**.
+Standard sections (Executive Summary, Introduction, Key Considerations, Conclusion) plus a three-level hierarchy: **Research cluster** → **Area** → **Direction**.
 
 Areas also have soft dependency ("helps with") relationships, currently shown only as a static image (`fig_area_links`, known as figure 2 in the current document version of the agenda).
 
@@ -54,14 +54,14 @@ content/*.md + references.bib
 type: standard_section
 title: "Key Considerations"
 
-# research_priority — body: the section overview paragraph
-type: research_priority
+# research_cluster — body: the section overview paragraph
+type: research_cluster
 title: "Monitoring and Controlling Networks of Agents"
 
 # area — body: summary only
 type: area
 title: "Game Theory for AI Agents"
-research_priority: "[[understanding_and_building_cooperative_agents]]"
+research_cluster: "[[understanding_and_building_cooperative_agents]]"
 importance: 4          # 1–5
 tractability: 3        # 1–5
 neglectedness: 4       # 1–5
@@ -205,7 +205,7 @@ Custom css for the site.
 Custom plugin for various features specific to our needs. It currently implements (see [website/plugins/site-extras/dist/index.js](https://github.com/joliver-cooai/Cooperative-AI-Research-Agenda/blob/main/website/plugins/site-extras/dist/index.js) for more details):
 - `linkTitles`: bare wikilinks (`[[note]]`, no alias) are displayed with the target's `title`: in frontmatter (properties panel, Bases views; rewritten in memory) and in page text (as the PDF does).
 - `navNote: contents`: the `SiteNav` component (plugin's `layout`: left sidebar) shows that note on every page; it is transcluded by Quartz in a `before` step and moved out of the article in `after` (via `tree.data.siteNav`), so it can hold embeds/bases. Current page link gets `.active`. Replaces the explorer (whose filter/map options need `quartz.ts`, ignored by the action).
-- `pageBases: {<type>: ["x.base" | "x.base#View"]}`: appends those bases to every page of that type, with `this` = the page. A single view gets its name as an `h2`; views that match nothing are removed. This is how per-priority and per-area listings work without per-entity files.
+- `pageBases: {<type>: ["x.base" | "x.base#View"]}`: appends those bases to every page of that type, with `this` = the page. A single view gets its name as an `h2`; views that match nothing are removed. This is how per-cluster and per-area listings work without per-entity files.
 - `body-cards` Bases view type: the built-in cards plus a linked title heading and the note's rendered text (copied from its `htmlAst`, links rebased, ids prefixed per card). Leave `title` out of `order`.
 - `collateNotes`: on the finished page (own text + transclusions + bases), all footnote sections and `csl-bib-body` reference lists are merged into one footnotes section and one references list at the end; footnotes renumbered in reading order, duplicates (same label / citation key, e.g. a card shown in two views) merged, links repointed. Works by the id suffixes `user-content-fn-<label>` and `bib-<key>` (Quartz and the plugin prefix ids of copied content), so it depends on labels and keys being globally unique.
 - `transcludeDataFields: [type]`: transclusions get `data-type="<type>"` for CSS (`.transclude[data-type="figure"]`).
@@ -213,13 +213,13 @@ Custom plugin for various features specific to our needs. It currently implement
 ### Site-only layer
 These are the notes that are written for the website only and should not be treated as ground truth for the agenda itself. 
 #### Overviews
-Notes for merging the research priorities, areas and directions into single pages. Overview notes have `type: overview` (CSS hides "Link to original" when they're transcluded).
-- `research_priorities.base`,
-- `areas.base` (cards grouped by priority + sortable table),
-- `directions.base` (grouped by "priority / area" via a formula + promising-only view),
-- `research_priority_page.base` and `area_page.base` (attached by `pageBases`; filter with `<field>.asFile().name == this.file.name`), and `all_*_summary.md` pages embedding the first three;
+Notes for merging the research clusters, areas and directions into single pages. Overview notes have `type: overview` (CSS hides "Link to original" when they're transcluded).
+- `research_clusters.base`,
+- `areas.base` (cards grouped by cluster + sortable table),
+- `directions.base` (grouped by "cluster / area" via a formula + promising-only view),
+- `research_cluster_page.base` and `area_page.base` (attached by `pageBases`; filter with `<field>.asFile().name == this.file.name`), and `all_*_summary.md` pages embedding the first three;
 - `contents.md` (the site navigation: sidebar via `navNote`, transcluded into `index.md`;
-- research priorities listed by the `Contents` view of `research_priorities.base`).
+- research clusters listed by the `Contents` view of `research_clusters.base`).
 
 #### Important things to note about Bases (last check 2026-12-14 on bases-page 1.5.6)
 - `x.asFile().properties.y` works, also chained;
